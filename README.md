@@ -13,7 +13,7 @@ The build plan is in [docs/plan.html](docs/plan.html).
 
 ## Run it locally
 
-You need Python 3.10+, Node 20+, and Java 11 or newer.
+You need Python 3.12 (newer FastAPI doesn't install on the macOS system Python 3.9), Node 20+, and Java 11 or newer.
 
 Java is needed because we read Primavera `.xer` files with the MPXJ Python
 package, which runs the MPXJ Java library inside Python (no separate service).
@@ -26,7 +26,7 @@ then follow brew's note to link it, or set `JAVA_HOME` to its path.
 
    ```bash
    cd backend
-   python3 -m venv .venv
+   python3.12 -m venv .venv
    source .venv/bin/activate
    pip install -r requirements.txt
    uvicorn app.main:app --reload
