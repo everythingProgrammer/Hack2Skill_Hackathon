@@ -1,0 +1,28 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0 -- /home/user/sitesync/backend/.venv/bin/python3
+rootdir: /home/user/sitesync/backend
+plugins: anyio-4.16.0
+collecting ... collected 14 items
+
+tests/test_health.py::test_health_reports_ok_and_database_reachable PASSED [  7%]
+tests/test_schedule_viewer.py::test_lists_every_activity_with_its_location PASSED [ 14%]
+tests/test_schedule_viewer.py::test_search_by_name PASSED                [ 21%]
+tests/test_schedule_viewer.py::test_search_by_activity_id PASSED         [ 28%]
+tests/test_schedule_viewer.py::test_search_combines_location_and_name PASSED [ 35%]
+tests/test_schedule_viewer.py::test_filter_by_wbs_includes_everything_below_it PASSED [ 42%]
+tests/test_schedule_viewer.py::test_unknown_project_is_404 PASSED        [ 50%]
+tests/test_xer_import.py::test_import_matches_expected_results[TERMINAL BUILDING-AIRPORT.xer-terminal_building_expected.json] PASSED [ 57%]
+tests/test_xer_import.py::test_import_matches_expected_results[Detailed Program.xer-detailed_program_expected.json] PASSED [ 64%]
+tests/test_xer_import.py::test_large_sample_counts_match_raw_tables PASSED [ 71%]
+tests/test_xer_import.py::test_detects_name_encoding[TERMINAL BUILDING-AIRPORT.xer-windows-1252] PASSED [ 78%]
+tests/test_xer_import.py::test_detects_name_encoding[Detailed Program.xer-windows-1256] PASSED [ 85%]
+tests/test_xer_import.py::test_detects_name_encoding[Expressway Project.xer-windows-1252] PASSED [ 92%]
+tests/test_xer_import.py::test_rejects_non_xer_upload PASSED             [100%]
+
+=============================== warnings summary ===============================
+.venv/lib/python3.13/site-packages/fastapi/testclient.py:1
+  /home/user/sitesync/backend/.venv/lib/python3.13/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================== 14 passed, 1 warning in 2.78s =========================
