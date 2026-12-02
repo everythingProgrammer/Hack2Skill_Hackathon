@@ -1,31 +1,20 @@
 import { useEffect, useState } from 'react'
 import type { FormEvent } from 'react'
-
-type Health = { status: string; database: string; app: string; java: string }
+import { getJson } from './api'
+import type { Health, ProjectSummary } from './api'
+import ScheduleViewer from './components/ScheduleViewer'
 
 type CheckState =
   | { kind: 'loading' }
   | { kind: 'ok'; health: Health }
   | { kind: 'error'; message: string }
 
-type ProjectSummary = {
-  id: number
-  code: string
-  name: string
-  source_name: string
-  data_date: string | null
-  counts: { wbs: number; activities: number; relationships: number }
-}
-
 function HealthLine() {
   const [check, setCheck] = useState<CheckState>({ kind: 'loading' })
 
   useEffect(() => {
-    fetch('/api/health')
-      .then(async (res) => {
-        if (!res.ok) throw new Error(`Backend answered with HTTP ${res.status}`)
-        setCheck({ kind: 'ok', health: (await res.json()) as Health })
-      })
+    getJson<Health>('/api/health')
+      .then((health) => setCheck({ kind: 'ok', health }))
       .catch((err: unknown) => {
         setCheck({ kind: 'error', message: err instanceof Error ? err.message : String(err) })
       })
@@ -40,13 +29,13 @@ function HealthLine() {
     )
   const javaOk = check.health.java === 'ok'
   return (
-    <p data-testid="health" className={javaOk ? 'good' : 'bad'}>
+    <p data-testid="health" className={javaOk ? 'good small' : 'bad'}>
       Backend OK (database: {check.health.database}, Java for MPXJ: {check.health.java})
     </p>
   )
 }
 
-function XerImport({ onImported }: { onImported: () => void }) {
+function XerImport({ onImported }: { onImported: (p: ProjectSummary) => void }) {
   const [file, setFile] = useState<File | null>(null)
   const [busy, setBusy] = useState(false)
   const [message, setMessage] = useState<string | null>(null)
@@ -66,7 +55,7 @@ function XerImport({ onImported }: { onImported: () => void }) {
       setMessage(
         `Imported ${p.code}: ${p.counts.activities} activities, ${p.counts.wbs} WBS nodes, ${p.counts.relationships} relationships.`,
       )
-      onImported()
+      onImported(p)
     } catch (err) {
       setMessage(`Import failed: ${err instanceof Error ? err.message : String(err)}`)
     } finally {
@@ -75,77 +64,72 @@ function XerImport({ onImported }: { onImported: () => void }) {
   }
 
   return (
-    <form onSubmit={submit} className="panel">
-      <h2>Import a Primavera P6 schedule (.xer)</h2>
-      <input
-        id="xer-file"
-        type="file"
-        accept=".xer"
-        onChange={(e) => setFile(e.target.files?.[0] ?? null)}
-      />
+    <form onSubmit={submit} className="import">
+      <input id="xer-file" type="file" accept=".xer" onChange={(e) => setFile(e.target.files?.[0] ?? null)} />
       <button type="submit" disabled={!file || busy}>
-        {busy ? 'Importing…' : 'Import'}
+        {busy ? 'Importing…' : 'Import .xer'}
       </button>
-      {message && <p data-testid="import-result">{message}</p>}
+      {message && (
+        <span data-testid="import-result" className="note">
+          {message}
+        </span>
+      )}
     </form>
   )
 }
 
-function ProjectList({ refreshKey }: { refreshKey: number }) {
-  const [projects, setProjects] = useState<ProjectSummary[]>([])
-
-  useEffect(() => {
-    fetch('/api/projects')
-      .then((res) => res.json())
-      .then((data: ProjectSummary[]) => setProjects(data))
-      .catch(() => setProjects([]))
-  }, [refreshKey])
-
-  if (projects.length === 0) return <p>No schedules imported yet.</p>
-  return (
-    <div className="scroll">
-      <table>
-        <thead>
-          <tr>
-            <th>Project</th>
-            <th>File</th>
-            <th>Data date</th>
-            <th>Activities</th>
-            <th>WBS</th>
-            <th>Relationships</th>
-          </tr>
-        </thead>
-        <tbody>
-          {projects.map((p) => (
-            <tr key={p.id}>
-              <td>
-                <b>{p.code}</b> {p.name}
-              </td>
-              <td>{p.source_name}</td>
-              <td>{p.data_date?.slice(0, 10) ?? '–'}</td>
-              <td>{p.counts.activities}</td>
-              <td>{p.counts.wbs}</td>
-              <td>{p.counts.relationships}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
-  )
-}
-
 function App() {
-  const [refreshKey, setRefreshKey] = useState(0)
+  const [projects, setProjects] = useState<ProjectSummary[]>([])
+  const [selectedId, setSelectedId] = useState<number | null>(null)
+
+  function loadProjects(selectId?: number) {
+    getJson<ProjectSummary[]>('/api/projects')
+      .then((list) => {
+        setProjects(list)
+        setSelectedId((current) => selectId ?? current ?? list[0]?.id ?? null)
+      })
+      .catch(() => setProjects([]))
+  }
+
+  useEffect(() => loadProjects(), [])
+
+  const project = projects.find((p) => p.id === selectedId) ?? null
+
   return (
     <main>
-      <h1>SiteSync AI</h1>
-      <HealthLine />
-      <XerImport onImported={() => setRefreshKey((k) => k + 1)} />
-      <h2>Imported schedules</h2>
-      <p className="note">
-        Schedules come from XER files exported from P6. This is file-based, not a live P6 connection.
-      </p>
-      <ProjectList refreshKey={refreshKey} />
+      <header className="top">
+        <h1>SiteSync AI</h1>
+        <HealthLine />
+      </header>
+
+      <div className="panel">
+        <h2>Schedule</h2>
+        <p className="note">
+          Schedules come from .xer files exported from Primavera P6. This is file-based, not a live P6 connection.
+        </p>
+        <div className="project-row">
+          {projects.length > 0 && (
+            <select
+              id="project-picker"
+              value={selectedId ?? ''}
+              onChange={(e) => setSelectedId(Number(e.target.value))}
+            >
+              {projects.map((p) => (
+                <option key={p.id} value={p.id}>
+                  {p.code}: {p.name} ({p.counts.activities} activities, from {p.source_name})
+                </option>
+              ))}
+            </select>
+          )}
+          <XerImport onImported={(p) => loadProjects(p.id)} />
+        </div>
+      </div>
+
+      {project ? (
+        <ScheduleViewer project={project} />
+      ) : (
+        <p>No schedules imported yet. Import one of the sample .xer files to begin.</p>
+      )}
     </main>
   )
 }

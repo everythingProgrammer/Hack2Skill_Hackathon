@@ -6,6 +6,7 @@ from fastapi import FastAPI
 
 from . import models  # noqa: F401  (registers the tables)
 from .api_projects import router as projects_router
+from .api_schedule import router as schedule_router
 from .db import Base, database_is_reachable, engine
 from .schedule.mpxj_reader import java_status, start_java
 
@@ -22,6 +23,7 @@ async def lifespan(app: FastAPI):
 
 app = FastAPI(title="SiteSync AI", lifespan=lifespan)
 app.include_router(projects_router)
+app.include_router(schedule_router)
 
 
 @app.get("/api/health")
