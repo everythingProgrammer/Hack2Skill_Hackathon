@@ -1,0 +1,5 @@
+Run at 2026-12-02T21:21:28.568Z (cloud workspace, Chromium via Playwright)
+
+TERMINAL BUILDING-AIRPORT.xer: Imported TERMINAL-2: 66 activities, 26 WBS nodes, 84 relationships.
+Detailed Program.xer: Imported C-A-FR-2: 621 activities, 217 WBS nodes, 838 relationships.
+Expressway Project.xer: Imported BEW3: 823 activities, 180 WBS nodes, 1094 relationships.

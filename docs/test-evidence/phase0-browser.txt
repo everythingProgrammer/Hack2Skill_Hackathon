@@ -1,0 +1,4 @@
+Run at 2026-12-02T21:21:28.567Z (cloud workspace, Chromium via Playwright)
+
+Page health line: Backend OK (database: ok, Java for MPXJ: ok)
+Raw /api/health: {"status":"ok","app":"SiteSync AI","database":"ok","java":"ok"}

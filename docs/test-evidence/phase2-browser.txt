@@ -1,0 +1,37 @@
+Run at 2026-12-02T21:21:28.568Z (cloud workspace, Chromium via Playwright)
+
+BEW3  search "BEW/ST/OP14/4400" -> found BEW/ST/OP14/4400 in 698 ms
+BEW3  search "Reinforcement fixing at" -> found BEW/ST/OP14/4400 in 273 ms
+BEW3  search "BEW/1360" -> found BEW/1360 in 424 ms
+BEW3  search "Preparation & Submission" -> found BEW/1360 in 548 ms
+BEW3  search "BEW/ST/PL/2150" -> found BEW/ST/PL/2150 in 384 ms
+BEW3  search "Piling at Interchange" -> found BEW/ST/PL/2150 in 472 ms
+BEW3  search "BEW/MO/EF/1010" -> found BEW/MO/EF/1010 in 605 ms
+BEW3  search "Mobilization of Enginners" -> found BEW/MO/EF/1010 in 303 ms
+BEW3  search "BEW/ST/WB4/1090" -> found BEW/ST/WB4/1090 in 372 ms
+BEW3  search "Structural Excavation" -> found BEW/ST/WB4/1090 in 677 ms
+BEW3  location filter "Mobilization (38)" -> 38 of 823 activities
+C-A-FR-2  search "A3370" -> found A3370 in 831 ms
+C-A-FR-2  search "تقديم الرسومات التنفيذية" -> found A3370 in 305 ms
+C-A-FR-2  search "A6730" -> found A6730 in 241 ms
+C-A-FR-2  search "اعتماد الرسومات التفصيلية" -> found A6730 in 664 ms
+C-A-FR-2  search "A9620" -> found A9620 in 193 ms
+C-A-FR-2  search "أعمال العدايات الخاصة" -> found A9620 in 314 ms
+C-A-FR-2  search "A4340" -> found A4340 in 517 ms
+C-A-FR-2  search "أعمال المياه والكهرياء" -> found A4340 in 230 ms
+C-A-FR-2  search "A3580" -> found A3580 in 245 ms
+C-A-FR-2  search "تقديم عينات حديد" -> found A3580 in 214 ms
+C-A-FR-2  location filter "تواريخ عامة (4)" -> 4 of 621 activities
+TERMINAL-2  search "BA-P3-130" -> found BA-P3-130 in 61 ms
+TERMINAL-2  search "Columns" -> found BA-P3-130 in 62 ms
+TERMINAL-2  search "BA-P2-80" -> found BA-P2-80 in 67 ms
+TERMINAL-2  search "RC Deck Floor" -> found BA-P2-80 in 96 ms
+TERMINAL-2  search "BA-P1-80" -> found BA-P1-80 in 80 ms
+TERMINAL-2  search "Backfill Works Till" -> found BA-P1-80 in 48 ms
+TERMINAL-2  search "BA-P1-140" -> found BA-P1-140 in 29 ms
+TERMINAL-2  search "Hollow Core Slab" -> found BA-P1-140 in 33 ms
+TERMINAL-2  search "BA-P4-140" -> found BA-P4-140 in 45 ms
+TERMINAL-2  search "Slab Works" -> found BA-P4-140 in 46 ms
+TERMINAL-2  location filter "Building A (64)" -> 64 of 66 activities
+
+RESULT: found 30 of 30 activities; slowest 831 ms (target: under 5000 ms)
