@@ -1,0 +1,171 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SiteSync AI Build Plan</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a plan the team reads and ticks through
+   IDEA a Primavera-style Gantt: the plan is itself a schedule, with a milestone diamond
+   PICTURE the phase Gantt across Dec 3, Dec 4, Dec 5 morning (IST)
+   COLOUR white ground, ink, slate bars, P6 critical red for milestones and cut-lines
+   TYPE Inter Tight display + Inter text
+   LAYOUT title and decision line across the top, Gantt full width beneath; phases as rows below */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#10191e);--ink:light-dark(#121212,#e9eef1);--mute:light-dark(#54606a,#9fb0bb);--rule:light-dark(#d9e1e6,#2a3a44);--panel:light-dark(#e3ecf0,#18262e);--bar:light-dark(#2e6f8e,#5da3c4);--red:light-dark(#e3120b,#ff5a4e);--tag:light-dark(#fbe6e5,#3a1e1c)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;margin:0}
+.band{padding-block:clamp(24px,3.5vw,52px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;letter-spacing:-.02em;line-height:1.1;margin:0}
+h1{font-size:clamp(32px,4.4vw,48px);max-width:20ch}
+h2{font-size:26px;margin-bottom:14px}
+h3{font-size:19px}
+.tab{display:inline-block;background:var(--red);color:#fff;font-weight:600;font-size:13px;padding:3px 10px;margin-bottom:14px}
+.lede{font-size:18px;max-width:68ch;margin:14px 0 0}
+.top{display:grid;gap:24px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:860px){.top{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);align-items:end}}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5em,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule)}
+.facts div{background:var(--bg);padding:12px 14px}
+.facts b{display:block;font-family:"Inter Tight",sans-serif;font-size:26px;line-height:1.1}
+.facts span{font-size:13px;color:var(--mute)}
+.gantt{margin-top:28px;border-top:2px solid var(--ink)}
+.g-head,.g-row{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);align-items:center}
+.g-head{border-bottom:1px solid var(--rule);font-size:13px;color:var(--mute)}
+.g-days{display:grid;grid-template-columns:3fr 3fr 1fr}
+.g-days span{padding:8px 6px;border-left:1px solid var(--rule);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.g-row{border-bottom:1px solid var(--rule);min-height:38px}
+.g-row a{color:inherit;text-decoration:none;font-size:14px;padding:6px 10px 6px 0;font-weight:500}
+.g-row a:hover{text-decoration:underline}
+.g-row a i{font-style:normal;color:var(--mute);margin-right:6px;font-variant-numeric:tabular-nums}
+.track{position:relative;height:38px;background:linear-gradient(90deg,transparent calc(300%/7 - 1px),var(--rule) calc(300%/7 - 1px) calc(300%/7),transparent calc(300%/7),transparent calc(600%/7 - 1px),var(--rule) calc(600%/7 - 1px) calc(600%/7),transparent calc(600%/7))}
+.bar{position:absolute;top:11px;height:16px;background:var(--bar)}
+.bar.opt{background:repeating-linear-gradient(135deg,var(--bar) 0 5px,transparent 5px 9px);border:1px solid var(--bar)}
+.ms{position:absolute;top:12px;width:14px;height:14px;background:var(--red);transform:translateX(-7px) rotate(45deg)}
+.ms-l{position:absolute;top:9px;font-size:12px;color:var(--red);font-weight:600;white-space:nowrap}
+.legend{display:flex;flex-wrap:wrap;gap:18px;font-size:13px;color:var(--mute);margin-top:12px}
+.legend i{display:inline-block;width:18px;height:10px;background:var(--bar);margin-right:6px;vertical-align:middle}
+.legend i.o{background:repeating-linear-gradient(135deg,var(--bar) 0 4px,transparent 4px 7px);border:1px solid var(--bar)}
+.legend i.d{width:10px;height:10px;background:var(--red);transform:rotate(45deg)}
+@media(max-width:600px){.g-head,.g-row{grid-template-columns:minmax(0,9.5em) minmax(0,1fr)}.g-row a{font-size:13px}.ms-l{display:none}}
+.alt{background:var(--panel)}
+.phases{display:grid;gap:0}
+.ph{display:grid;grid-template-columns:minmax(0,1fr);gap:10px 32px;padding:22px 0;border-top:1px solid var(--rule)}
+@media(min-width:820px){.ph{grid-template-columns:minmax(0,14em) minmax(0,1.3fr) minmax(0,1fr)}}
+.ph .when{font-size:14px;color:var(--mute);margin-top:6px}
+.ph ul{margin:0;padding-left:18px}
+.ph li{margin-bottom:4px}
+.done{border-left:3px solid var(--bar);padding:4px 0 4px 12px}
+.done b{display:block;font-size:14px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.tags span{background:var(--tag);color:var(--red);font-size:13px;font-weight:600;padding:2px 8px}
+.two{display:grid;gap:28px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:820px){.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 10px 9px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-size:13px;color:var(--mute);font-weight:600;border-bottom:2px solid var(--ink)}
+code{font-size:14px;background:var(--panel);padding:1px 5px;overflow-wrap:anywhere}
+.alt code{background:var(--bg)}
+.note{font-size:14px;color:var(--mute);margin-top:18px}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--rule)}.stack td{border:0;padding:3px 0}.stack td::before{content:attr(data-l);display:block;font-size:12px;color:var(--mute)}}
+</style>
+</head><body>
+
+<header class="band">
+ <div class="wrap">
+  <div class="top">
+   <div>
+    <span class="tab">Team GroundTruth · Track 2</span>
+    <h1>SiteSync AI: nine small phases to a working demo by Dec 5</h1>
+    <p class="lede">We build the text-only flow end to end first, so there is always something that works. Voice goes on top once a typed report can travel from supervisor to approved schedule update and out as an MS Project file. Each phase ends with a test we run before moving on.</p>
+   </div>
+   <div class="facts">
+    <div><b>9</b><span>phases, each with a "done when" test</span></div>
+    <div><b>Day 2, 6 PM</b><span>text-only demo works end to end</span></div>
+    <div><b>&lt; 50%</b><span>match confidence means mandatory review</span></div>
+    <div><b>$100</b><span>Gemini credits, the only paid service</span></div>
+   </div>
+  </div>
+
+  <div class="gantt" role="img" aria-label="Gantt chart of phases across Dec 3, Dec 4 and Dec 5 morning">
+   <div class="g-head"><span style="padding:8px 0">Phase</span><div class="g-days"><span>Day 1 · Thu Dec 3</span><span>Day 2 · Fri Dec 4</span><span>Dec 5</span></div></div>
+   <div id="rows"></div>
+  </div>
+  <div class="legend"><span><i></i>Planned work</span><span><i class="o"></i>Stretch, only if time allows</span><span><i class="d"></i>Checkpoint</span><span>Times are IST. Each day is split morning, afternoon, evening.</span></div>
+ </div>
+</header>
+
+<section class="band">
+ <div class="wrap">
+  <h2>Every phase ends with a test we can actually run</h2>
+  <div class="phases" id="phases"></div>
+ </div>
+</section>
+
+<section class="band alt">
+ <div class="wrap two">
+  <div>
+   <h2>Each reviewer ask has a phase that answers it</h2>
+   <div class="scroll"><table class="stack">
+    <thead><tr><th>Reviewer or team ask</th><th>What we do</th><th>Phase</th></tr></thead>
+    <tbody>
+     <tr><td data-l="Ask">Live P6 / MS Project integration</td><td data-l="What we do">Read real XER files with MPXJ and export MSPDI. All schedule access goes through one <code>ScheduleSource</code> adapter, so a P6 REST adapter can replace the file adapter later. We say plainly in the demo that it is file-based today.</td><td data-l="Phase">1, 6</td></tr>
+     <tr><td data-l="Ask">Hinglish voice that survives site noise, interruptions and corrections</td><td data-l="What we do">Extraction understands "nahi, 60 percent" style corrections from the text stage onward. Push-to-talk, a transcript the supervisor confirms, and re-record on low audio quality.</td><td data-l="Phase">3, 7</td></tr>
+     <tr><td data-l="Ask">Mandatory planner review for low-confidence matches</td><td data-l="What we do">Nothing touches the schedule without approval. Matches under 50% are flagged and sent back to the reporter as well as the planner.</td><td data-l="Phase">4, 5</td></tr>
+    </tbody>
+   </table></div>
+  </div>
+  <div>
+   <h2>If we fall behind, we cut from the bottom</h2>
+   <div class="scroll"><table>
+    <thead><tr><th>Cut first</th><th>Fallback that keeps the demo honest</th></tr></thead>
+    <tbody>
+     <tr><td>XER write-back</td><td>MSPDI export only (already planned as the main export)</td></tr>
+     <tr><td>Gemini Live streaming</td><td>Record a clip, then send it to Gemini for transcription</td></tr>
+     <tr><td>Embeddings in matching</td><td>RapidFuzz on activity name plus location only</td></tr>
+     <tr><td>Polished UI</td><td>Plain tables that show the full flow</td></tr>
+    </tbody>
+   </table></div>
+   <p class="note">Never cut: planner approval before any schedule change, the audit trail, and the low-confidence flag. Those are what the reviewers asked for.</p>
+  </div>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap">
+  <h2>Ground rules for the build</h2>
+  <div class="two">
+   <ul>
+    <li>One phase at a time. We run its test, show you the result, then start the next.</li>
+    <li>Stack: Python, FastAPI, SQLAlchemy, SQLite; React with TypeScript; a small Java helper for MPXJ.</li>
+    <li>Gemini key lives in a <code>.env</code> file that is never committed. No keys in code.</li>
+   </ul>
+   <ul>
+    <li>No paid service beyond the Google Cloud credits without asking first. Gemini calls are cached during testing to save credits.</li>
+    <li>Sample XER files from the project folder are our test data from Phase 1 onward.</li>
+    <li>Nothing gets built until you say go.</li>
+   </ul>
+  </div>
+ </div>
+</section>
+
+<script>
+{
+const P=[
+ {n:0,t:"Project setup",s:0,e:.5,when:"Day 1 morning",do:["Folders for backend, frontend and the Java helper","FastAPI app with a health check, React app that calls it","SQLite database file and a .env.example for the Gemini key"],test:"The React page shows “backend OK” from the health check.",tags:[]},
+ {n:1,t:"XER upload and parsing",s:.5,e:1.2,when:"Day 1 morning",do:["Java helper uses MPXJ to turn an XER into JSON","Upload endpoint saves projects, WBS and activities to SQLite","All reads go through a ScheduleSource adapter (file today, P6 API later)"],test:"Uploading a sample XER gives the same activity count and dates that P6 shows for it.",tags:["P6 integration"]},
+ {n:2,t:"Schedule viewer",s:1.2,e:1.6,when:"Day 1 afternoon",do:["Table of activities: ID, name, WBS or location, % complete, start, finish","Search and filter by location"],test:"We can find any activity from the sample file by name or location in under five seconds.",tags:[]},
+ {n:3,t:"Text report and AI extraction",s:1.6,e:2.4,when:"Day 1 afternoon to evening",do:["Supervisor types a report in English or Hinglish","Gemini returns structured JSON: location, activity, %, expected completion, language","Handles corrections in the same sentence, and asks a follow-up if something is missing"],test:"At least 8 of 10 test sentences (including Hinglish and one correction) extract correctly.",tags:["Hinglish and corrections"]},
+ {n:4,t:"Matching with confidence",s:2.4,e:3,when:"Day 1 evening",do:["Score each activity with RapidFuzz on name and location, plus embedding similarity","Return the top 3 candidates with a combined confidence %","Anything under 50% is flagged as low confidence"],test:"Correct activity is ranked first for most test reports, and the vague ones come back flagged.",tags:["Mandatory review"]},
+ {n:5,t:"Logins and planner review",s:3,e:4,when:"Day 2 morning",do:["Supervisor and planner logins with hashed passwords","Planner queue to approve, edit or reject each proposed update","Low-confidence items also go back to the supervisor who reported them"],test:"A supervisor's report appears in the planner's queue; approving changes nothing yet, rejecting leaves the schedule as it was.",tags:["Mandatory review"]},
+ {n:6,t:"Update, audit trail and export",s:4,e:5,when:"Day 2 afternoon",do:["Approved updates change the activity's % and dates","Audit log of who, when, old value, new value and the original report","Export MSPDI (MS Project XML) via MPXJ; try XER write-back for one hour at most"],test:"The exported file opens in MS Project or ProjectLibre with the approved % showing, and the audit log lists the change.",tags:["P6 integration"],ms:"Text-only demo works"},
+ {n:7,t:"Voice input",s:5,e:6,when:"Day 2 evening",do:["Push-to-talk in the browser, streamed to Gemini Live","Supervisor sees the transcript and can fix it before sending","Re-record prompt when audio is too noisy; fallback is record then transcribe"],test:"A Hinglish clip recorded with site noise in the background gives the same result as typing it.",tags:["Hinglish and noise"],opt:true},
+ {n:8,t:"Demo polish",s:6,e:7,when:"Dec 5 morning",do:["Seed demo data and write the demo script","README that says plainly the integration is file-based today, with the adapter plan","Simple architecture diagram for the pitch"],test:"We can run the full demo twice in a row without touching code.",tags:[]}
+];
+const pct=x=>(x/7*100).toFixed(2)+"%";
+document.getElementById("rows").innerHTML=P.map(p=>`<div class="g-row"><a href="#ph${p.n}"><i>${p.n}</i>${p.t}</a><div class="track"><div class="bar${p.opt?" opt":""}" style="left:${pct(p.s)};width:${pct(p.e-p.s)}"></div>${p.ms?`<div class="ms" style="left:${pct(p.e)}"></div><div class="ms-l" style="left:calc(${pct(p.e)} + 12px)">${p.ms}</div>`:""}</div></div>`).join("");
+document.getElementById("phases").innerHTML=P.map(p=>`<div class="ph" id="ph${p.n}"><div><h3>${p.n}. ${p.t}</h3><div class="when">${p.when}</div>${p.tags.length?`<div class="tags">${p.tags.map(t=>`<span>${t}</span>`).join("")}</div>`:""}</div><ul>${p.do.map(d=>`<li>${d}</li>`).join("")}</ul><div class="done"><b>Done when</b>${p.test}</div></div>`).join("");
+}
+</script>
+</body></html>
