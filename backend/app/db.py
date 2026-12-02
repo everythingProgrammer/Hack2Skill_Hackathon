@@ -26,3 +26,12 @@ def database_is_reachable() -> bool:
         return True
     except Exception:
         return False
+
+
+def get_db():
+    """FastAPI dependency: one database session per request."""
+    db = SessionLocal()
+    try:
+        yield db
+    finally:
+        db.close()

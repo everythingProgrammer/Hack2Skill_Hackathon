@@ -4,7 +4,13 @@ from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
 
+from . import models  # noqa: F401  (registers the tables)
+from .api_projects import router as projects_router
 from .db import Base, database_is_reachable, engine
+from .schedule.mpxj_reader import java_status, start_java
+
+# Start Java (for MPXJ) here, on the main thread, before any request arrives.
+start_java()
 
 
 @asynccontextmanager
@@ -15,6 +21,7 @@ async def lifespan(app: FastAPI):
 
 
 app = FastAPI(title="SiteSync AI", lifespan=lifespan)
+app.include_router(projects_router)
 
 
 @app.get("/api/health")
@@ -23,4 +30,5 @@ def health() -> dict:
         "status": "ok",
         "app": "SiteSync AI",
         "database": "ok" if database_is_reachable() else "unreachable",
+        "java": java_status(),
     }
