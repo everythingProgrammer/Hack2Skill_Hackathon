@@ -1,0 +1,91 @@
+{
+ "report_date": "2026-12-03",
+ "note": "Report date is a Thursday. 'kal' = 2026-12-04, next Monday = 2026-12-07, Saturday = 2026-12-05, end of month = 2026-12-31. Keyword checks pass if ANY listed word appears (case-insensitive).",
+ "cases": [
+  {
+   "id": 1,
+   "kind": "English",
+   "text": "Building A Part 3 first floor slab casting is 60% complete, should finish by 10th December.",
+   "language": ["english"],
+   "items": [{"location_any": ["first floor"], "activity_any": ["slab"], "percent": 60, "date": "2026-12-10"}],
+   "follow_up": false
+  },
+  {
+   "id": 2,
+   "kind": "Hinglish",
+   "text": "Building A ke ground floor pe columns ka kaam 40 percent ho gaya hai, agle Monday tak khatam ho jayega.",
+   "language": ["hinglish"],
+   "items": [{"location_any": ["ground floor"], "activity_any": ["column"], "percent": 40, "date": "2026-12-07"}],
+   "follow_up": false
+  },
+  {
+   "id": 3,
+   "kind": "Hinglish, self-correction of %",
+   "text": "Part 1 mein piles ka kaam 50 percent... nahi nahi, 60 percent ho gaya hai.",
+   "language": ["hinglish"],
+   "items": [{"location_any": ["part 1"], "activity_any": ["pile"], "percent": 60}],
+   "corrections": true,
+   "follow_up": false
+  },
+  {
+   "id": 4,
+   "kind": "Hindi (Devanagari), 'complete' means 100%",
+   "text": "बिल्डिंग ए के बेसमेंट में वॉटरप्रूफिंग का काम पूरा हो गया है।",
+   "language": ["hindi"],
+   "items": [{"location_any": ["basement"], "activity_any": ["waterproof"], "percent": 100}],
+   "follow_up": false
+  },
+  {
+   "id": 5,
+   "kind": "English, % missing so a follow-up is needed",
+   "text": "Excavation work in Part 2 is going on, it will be done by end of the month.",
+   "language": ["english"],
+   "items": [{"location_any": ["part 2"], "activity_any": ["excavat"], "percent": null, "date": "2026-12-31"}],
+   "follow_up": true
+  },
+  {
+   "id": 6,
+   "kind": "Hinglish, two activities in one report",
+   "text": "First floor pe blockwork 30 percent ho gaya, aur plastering abhi start hua hai, 5 percent.",
+   "language": ["hinglish"],
+   "items": [
+    {"location_any": ["first floor"], "activity_any": ["block"], "percent": 30},
+    {"activity_any": ["plaster"], "percent": 5}
+   ],
+   "follow_up": false
+  },
+  {
+   "id": 7,
+   "kind": "Hinglish speech with fillers and repetition",
+   "text": "haan haan sir... woh... Part 4 ka backfill, haan backfill, 80 percent done hai, kal tak ho jayega.",
+   "language": ["hinglish"],
+   "items": [{"location_any": ["part 4"], "activity_any": ["backfill"], "percent": 80, "date": "2026-12-04"}],
+   "follow_up": false
+  },
+  {
+   "id": 8,
+   "kind": "English, road project chainage",
+   "text": "Wadi bridge at 132+750, EB side, bridge deck casting is 25 percent complete.",
+   "language": ["english"],
+   "items": [{"location_any": ["132+750"], "activity_any": ["deck"], "percent": 25}],
+   "follow_up": false
+  },
+  {
+   "id": 9,
+   "kind": "Hinglish, self-correction of date",
+   "text": "Hollow core slab installation 70 percent hai, Friday tak... sorry, Saturday tak complete ho jayega.",
+   "language": ["hinglish"],
+   "items": [{"activity_any": ["hollow core"], "percent": 70, "date": "2026-12-05"}],
+   "corrections": true,
+   "follow_up": false
+  },
+  {
+   "id": 10,
+   "kind": "Hinglish, no activity or location so a follow-up is needed",
+   "text": "Sir aaj kaam 50 percent ho gaya.",
+   "language": ["hinglish"],
+   "items": [{"percent": 50}],
+   "follow_up": true
+  }
+ ]
+}

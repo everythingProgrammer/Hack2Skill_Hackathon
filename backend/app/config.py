@@ -17,5 +17,19 @@ DATABASE_URL = os.getenv(
     "DATABASE_URL", f"sqlite:///{PROJECT_ROOT / 'data' / 'sitesync.db'}"
 )
 
-# Not used until Phase 3. Empty is fine for now.
+# Needed from Phase 3 for report extraction.
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "")
+GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-2.5-flash")
+
+# Alternative to an API key: Gemini through Vertex AI on a Google Cloud project
+# (billed to that project's billing account, so Cloud credits apply).
+# Sign in once with:  gcloud auth application-default login
+USE_VERTEX_AI = os.getenv("GOOGLE_GENAI_USE_VERTEXAI", "").lower() in ("1", "true", "yes")
+GOOGLE_CLOUD_PROJECT = os.getenv("GOOGLE_CLOUD_PROJECT", "")
+GOOGLE_CLOUD_LOCATION = os.getenv("GOOGLE_CLOUD_LOCATION", "global")
+
+
+def gemini_status() -> str:
+    if USE_VERTEX_AI:
+        return f"Vertex AI ({GOOGLE_CLOUD_PROJECT or 'no project set'})"
+    return "key set" if GEMINI_API_KEY else "no key (add GEMINI_API_KEY to .env)"

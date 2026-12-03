@@ -8,6 +8,7 @@ One folder per phase. Each holds that phase's "done when" test from the
 | [Phase 0](phase-0/) | The page shows "backend OK" from the health check | Passed |
 | [Phase 1](phase-1/) | Parsed XER data matches the expected-results file | Passed (cloud and Mac) |
 | [Phase 2](phase-2/) | Any activity can be found by name or location in under 5 seconds | Passed, slowest 0.83 s |
+| [Phase 3](phase-3/) | At least 8 of 10 test reports extract correctly with real Gemini | Passed, 8 of 10 (Mac, Vertex AI) |
 
 Where the tests ran:
 

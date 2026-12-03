@@ -1,9 +1,9 @@
 """Database tables."""
 
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 from typing import Optional
 
-from sqlalchemy import DateTime, Float, ForeignKey, Integer, String
+from sqlalchemy import JSON, Date, DateTime, Float, ForeignKey, Integer, String, event
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from .db import Base
@@ -76,3 +76,71 @@ class Relationship(Base):
     lag_hours: Mapped[float] = mapped_column(Float)
 
     project: Mapped[Project] = relationship(back_populates="relationships")
+
+
+# ---------------------------------------------------------------- Phase 3: reports
+
+
+class Report(Base):
+    """A supervisor's progress report, exactly as given. Never edited after saving.
+
+    A clarification or correction is saved as a new report pointing at the
+    earlier one through parent_report_id.
+    """
+
+    __tablename__ = "reports"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    project_id: Mapped[Optional[int]] = mapped_column(ForeignKey("projects.id"), index=True)
+    parent_report_id: Mapped[Optional[int]] = mapped_column(ForeignKey("reports.id"))
+    reporter_name: Mapped[str] = mapped_column(String(100))
+    reporter_role: Mapped[str] = mapped_column(String(20), default="supervisor")
+    source: Mapped[str] = mapped_column(String(10), default="text")  # "text" now, "voice" in Phase 7
+    text: Mapped[str] = mapped_column(String)
+    report_date: Mapped[date] = mapped_column(Date)
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=lambda: datetime.now(timezone.utc))
+
+    extractions: Mapped[list["ReportExtraction"]] = relationship(
+        back_populates="report", order_by="ReportExtraction.id"
+    )
+
+
+@event.listens_for(Report, "before_update")
+def _reports_are_read_only(mapper, connection, target: Report) -> None:
+    raise ValueError("Reports are never changed after saving. Save a new report that points to this one instead.")
+
+
+class ReportExtraction(Base):
+    """One AI reading of a report. Re-running extraction adds a new row; old ones are kept."""
+
+    __tablename__ = "report_extractions"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    report_id: Mapped[int] = mapped_column(ForeignKey("reports.id"), index=True)
+    model: Mapped[str] = mapped_column(String(100))
+    status: Mapped[str] = mapped_column(String(10))  # "ok" or "failed"
+    error: Mapped[Optional[str]] = mapped_column(String)
+    language: Mapped[Optional[str]] = mapped_column(String(20))
+    corrections: Mapped[list] = mapped_column(JSON, default=list)
+    missing: Mapped[list] = mapped_column(JSON, default=list)
+    follow_up_question: Mapped[Optional[str]] = mapped_column(String)
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=lambda: datetime.now(timezone.utc))
+
+    report: Mapped[Report] = relationship(back_populates="extractions")
+    items: Mapped[list["ExtractedItem"]] = relationship(
+        back_populates="extraction", cascade="all, delete-orphan", order_by="ExtractedItem.id"
+    )
+
+
+class ExtractedItem(Base):
+    __tablename__ = "extracted_items"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    extraction_id: Mapped[int] = mapped_column(ForeignKey("report_extractions.id"), index=True)
+    location: Mapped[Optional[str]] = mapped_column(String(255))
+    activity: Mapped[Optional[str]] = mapped_column(String(255))
+    percent_complete: Mapped[Optional[float]] = mapped_column(Float)
+    expected_completion: Mapped[Optional[date]] = mapped_column(Date)
+    source_phrase: Mapped[str] = mapped_column(String)
+
+    extraction: Mapped[ReportExtraction] = relationship(back_populates="items")

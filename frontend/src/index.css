@@ -172,3 +172,80 @@ td {
   background: #dcefe2;
   color: #1d6b3a;
 }
+h3 {
+  font-size: 15px;
+  margin: 20px 0 8px;
+}
+.report-form {
+  display: grid;
+  gap: 8px;
+  max-width: 760px;
+}
+.report-form label {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-size: 13px;
+  color: var(--muted);
+}
+.report-form textarea {
+  font: inherit;
+  font-size: 15px;
+  padding: 8px;
+  border: 1px solid #b8c4cc;
+  border-radius: 4px;
+}
+.report-form > button {
+  justify-self: start;
+}
+.examples {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  align-items: center;
+}
+button.link {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: var(--accent);
+  text-decoration: underline;
+  cursor: pointer;
+  font-size: 14px;
+}
+.report {
+  border-top: 1px solid var(--rule);
+  padding-top: 8px;
+  margin-top: 8px;
+}
+.report > p {
+  margin: 0 0 6px;
+}
+.card {
+  background: #f5f8fa;
+  padding: 8px 12px;
+  margin-bottom: 8px;
+}
+.card table {
+  background: transparent;
+}
+.missing {
+  color: #b3261e;
+  font-style: italic;
+}
+.follow-up {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.follow-up p {
+  flex-basis: 100%;
+  margin: 6px 0 0;
+}
+.follow-up input {
+  padding: 6px 8px;
+  border: 1px solid #b8c4cc;
+  border-radius: 4px;
+  min-width: min(320px, 70vw);
+}

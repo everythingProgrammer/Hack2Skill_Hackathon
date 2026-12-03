@@ -7,3 +7,4 @@ mpxj==16.10.0
 JPype1>=1.5
 pytest>=8.0
 httpx>=0.27
+google-genai==3.6.1

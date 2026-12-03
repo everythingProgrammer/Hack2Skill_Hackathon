@@ -20,7 +20,8 @@ package, which runs the MPXJ Java library inside Python (no separate service).
 Check with `java -version`. On a Mac without Java: `brew install openjdk@21`,
 then follow brew's note to link it, or set `JAVA_HOME` to its path.
 
-1. Settings: copy `.env.example` to `.env`. The Gemini key can stay empty until Phase 3.
+1. Settings: copy `.env.example` to `.env` and put your Gemini API key after `GEMINI_API_KEY=`.
+   Without a key the app still runs and saves reports, but can't read them.
 
 2. Backend, in one terminal:
 
@@ -60,3 +61,19 @@ The import test checks what MPXJ reads against expected results in
 `backend/tests/fixtures/`. Those were built from the raw XER tables by a small
 reader that doesn't use MPXJ (`backend/tests/tools/`), since there's no P6 to
 compare against. Rebuild them with `python -m tests.tools.make_expected`.
+
+### Report extraction check (real Gemini, Phase 3)
+
+Runs 10 test reports (English, Hindi, Hinglish, self-corrections, missing details)
+through Gemini and scores them against expected answers in `backend/tests/eval/report_cases.json`.
+Needs the key in `.env`; uses about 10 small Gemini calls.
+
+```bash
+cd backend && source .venv/bin/activate && python -m tests.eval.run_extraction_eval
+```
+
+Results are written to `docs/test-evidence/phase-3/extraction-eval.txt`.
+
+Vertex AI can be used instead of a key: set `GOOGLE_GENAI_USE_VERTEXAI`, `GOOGLE_CLOUD_PROJECT` and
+`GOOGLE_CLOUD_LOCATION` (see `.env.example`) and run `gcloud auth application-default login` once.
+If `gemini-2.5-flash` is not available on your project, set `GEMINI_MODEL` (the Phase 3 run used `gemini-3.8-flash`).

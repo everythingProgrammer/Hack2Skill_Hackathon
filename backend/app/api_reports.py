@@ -1,0 +1,161 @@
+"""Progress reports (Phase 3): save the report, then extract structured fields with AI."""
+
+from datetime import date
+from typing import Optional
+
+from fastapi import APIRouter, Depends, HTTPException
+from pydantic import BaseModel, Field
+from sqlalchemy import select
+from sqlalchemy.orm import Session
+
+from .db import get_db
+from .models import ExtractedItem, Project, Report, ReportExtraction
+from .reports.extractor import ExtractionError, Extractor, get_extractor
+
+router = APIRouter(prefix="/api/reports", tags=["reports"])
+
+
+class NewReport(BaseModel):
+    text: str = Field(min_length=3, max_length=4000)
+    reporter_name: str = Field(default="Site supervisor", max_length=100)
+    project_id: Optional[int] = None
+    parent_report_id: Optional[int] = None  # set when answering a follow-up question
+    report_date: Optional[date] = None  # defaults to today
+
+
+def _parse_date(value: Optional[str]) -> Optional[date]:
+    if not value:
+        return None
+    try:
+        return date.fromisoformat(value)
+    except ValueError:
+        return None
+
+
+def _text_for_ai(db: Session, report: Report) -> str:
+    """What the AI reads. An answer to a follow-up question is read together with
+    the earlier report and the question, so "30 percent" makes sense on its own."""
+    if report.parent_report_id is None:
+        return report.text
+    parent = db.get(Report, report.parent_report_id)
+    question = parent.extractions[-1].follow_up_question if parent and parent.extractions else None
+    return (
+        f"Earlier report: {parent.text if parent else ''}\n"
+        f"Question asked: {question or '(none)'}\n"
+        f"Supervisor's answer: {report.text}\n"
+        "Combine the earlier report and the answer into one complete reading."
+    )
+
+
+def _run_extraction(db: Session, report: Report, extractor: Extractor) -> ReportExtraction:
+    model_name = getattr(extractor, "model_name", "unknown")
+    try:
+        result = extractor.extract(_text_for_ai(db, report), report.report_date)
+    except ExtractionError as exc:
+        extraction = ReportExtraction(report_id=report.id, model=model_name, status="failed", error=str(exc))
+        db.add(extraction)
+        db.commit()
+        return extraction
+
+    extraction = ReportExtraction(
+        report_id=report.id,
+        model=model_name,
+        status="ok",
+        language=result.language,
+        corrections=result.corrections,
+        missing=result.missing,
+        follow_up_question=result.follow_up_question,
+    )
+    extraction.items = [
+        ExtractedItem(
+            location=i.location,
+            activity=i.activity,
+            percent_complete=i.percent_complete,
+            expected_completion=_parse_date(i.expected_completion),
+            source_phrase=i.source_phrase,
+        )
+        for i in result.items
+    ]
+    db.add(extraction)
+    db.commit()
+    return extraction
+
+
+def _out(report: Report) -> dict:
+    latest = report.extractions[-1] if report.extractions else None
+    return {
+        "id": report.id,
+        "project_id": report.project_id,
+        "parent_report_id": report.parent_report_id,
+        "reporter_name": report.reporter_name,
+        "source": report.source,
+        "text": report.text,
+        "report_date": report.report_date.isoformat(),
+        "created_at": report.created_at.isoformat(),
+        "extraction": None
+        if latest is None
+        else {
+            "id": latest.id,
+            "model": latest.model,
+            "status": latest.status,
+            "error": latest.error,
+            "language": latest.language,
+            "corrections": latest.corrections,
+            "missing": latest.missing,
+            "follow_up_question": latest.follow_up_question,
+            "items": [
+                {
+                    "location": i.location,
+                    "activity": i.activity,
+                    "percent_complete": i.percent_complete,
+                    "expected_completion": i.expected_completion.isoformat() if i.expected_completion else None,
+                    "source_phrase": i.source_phrase,
+                }
+                for i in latest.items
+            ],
+        },
+    }
+
+
+@router.post("")
+def create_report(
+    body: NewReport, db: Session = Depends(get_db), extractor: Extractor = Depends(get_extractor)
+) -> dict:
+    if body.project_id is not None and db.get(Project, body.project_id) is None:
+        raise HTTPException(404, "Project not found")
+    if body.parent_report_id is not None and db.get(Report, body.parent_report_id) is None:
+        raise HTTPException(404, "Earlier report not found")
+
+    # Save the original report first, so it is kept even if extraction fails.
+    report = Report(
+        project_id=body.project_id,
+        parent_report_id=body.parent_report_id,
+        reporter_name=body.reporter_name.strip() or "Site supervisor",
+        text=body.text,
+        report_date=body.report_date or date.today(),
+    )
+    db.add(report)
+    db.commit()
+
+    _run_extraction(db, report, extractor)
+    db.refresh(report)
+    return _out(report)
+
+
+@router.post("/{report_id}/extract")
+def re_extract(report_id: int, db: Session = Depends(get_db), extractor: Extractor = Depends(get_extractor)) -> dict:
+    """Run extraction again (e.g. after a failure). Earlier results are kept."""
+    report = db.get(Report, report_id)
+    if report is None:
+        raise HTTPException(404, "Report not found")
+    _run_extraction(db, report, extractor)
+    db.refresh(report)
+    return _out(report)
+
+
+@router.get("")
+def list_reports(project_id: Optional[int] = None, limit: int = 20, db: Session = Depends(get_db)) -> list[dict]:
+    query = select(Report).order_by(Report.id.desc()).limit(min(limit, 100))
+    if project_id is not None:
+        query = query.where(Report.project_id == project_id)
+    return [_out(r) for r in db.scalars(query)]

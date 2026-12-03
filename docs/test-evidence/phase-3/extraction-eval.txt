@@ -1,0 +1,215 @@
+Phase 3 extraction eval
+Run at 2026-12-03T20:01:44+00:00 with model gemini-3.8-flash
+Report date used: 2026-12-03 (Thursday)
+
+--- Case 1: English  ->  PASS
+Report: Building A Part 3 first floor slab casting is 60% complete, should finish by 10th December.
+Extracted:
+{
+ "language": "english",
+ "items": [
+  {
+   "location": "Building A, Part 3, First Floor",
+   "activity": "slab casting",
+   "percent_complete": 60.0,
+   "expected_completion": "2026-12-10",
+   "source_phrase": "Building A Part 3 first floor slab casting is 60% complete, should finish by 10th December."
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "follow_up_question": null
+}
+
+--- Case 2: Hinglish  ->  PASS
+Report: Building A ke ground floor pe columns ka kaam 40 percent ho gaya hai, agle Monday tak khatam ho jayega.
+Extracted:
+{
+ "language": "hinglish",
+ "items": [
+  {
+   "location": "Building A, Ground Floor",
+   "activity": "column work",
+   "percent_complete": 40.0,
+   "expected_completion": "2026-12-07",
+   "source_phrase": "Building A ke ground floor pe columns ka kaam 40 percent ho gaya hai, agle Monday tak khatam ho jayega."
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "follow_up_question": null
+}
+
+--- Case 3: Hinglish, self-correction of %  ->  FAIL
+Report: Part 1 mein piles ka kaam 50 percent... nahi nahi, 60 percent ho gaya hai.
+Extracted:
+{
+ "language": "hinglish",
+ "items": [
+  {
+   "location": "Part 1",
+   "activity": "piling work",
+   "percent_complete": 60.0,
+   "expected_completion": null,
+   "source_phrase": "Part 1 mein piles ka kaam 50 percent... nahi nahi, 60 percent ho gaya hai."
+  }
+ ],
+ "corrections": [
+  "50 percent corrected to 60 percent"
+ ],
+ "missing": [],
+ "follow_up_question": null
+}
+Problem: item 1: nothing matches {'location_any': ['part 1'], 'activity_any': ['pile'], 'percent': 60}
+
+--- Case 4: Hindi (Devanagari), 'complete' means 100%  ->  PASS
+Report: बिल्डिंग ए के बेसमेंट में वॉटरप्रूफिंग का काम पूरा हो गया है।
+Extracted:
+{
+ "language": "hindi",
+ "items": [
+  {
+   "location": "Building A, Basement",
+   "activity": "waterproofing",
+   "percent_complete": 100.0,
+   "expected_completion": null,
+   "source_phrase": "बिल्डिंग ए के बेसमेंट में वॉटरप्रूफिंग का काम पूरा हो गया है।"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "follow_up_question": null
+}
+
+--- Case 5: English, % missing so a follow-up is needed  ->  PASS
+Report: Excavation work in Part 2 is going on, it will be done by end of the month.
+Extracted:
+{
+ "language": "english",
+ "items": [
+  {
+   "location": "Part 2",
+   "activity": "excavation",
+   "percent_complete": null,
+   "expected_completion": "2026-12-31",
+   "source_phrase": "Excavation work in Part 2 is going on, it will be done by end of the month."
+  }
+ ],
+ "corrections": [],
+ "missing": [
+  "percent_complete"
+ ],
+ "follow_up_question": "What is the current percentage completion of the excavation work in Part 2?"
+}
+
+--- Case 6: Hinglish, two activities in one report  ->  PASS
+Report: First floor pe blockwork 30 percent ho gaya, aur plastering abhi start hua hai, 5 percent.
+Extracted:
+{
+ "language": "hinglish",
+ "items": [
+  {
+   "location": "First floor",
+   "activity": "blockwork",
+   "percent_complete": 30.0,
+   "expected_completion": null,
+   "source_phrase": "First floor pe blockwork 30 percent ho gaya"
+  },
+  {
+   "location": "First floor",
+   "activity": "plastering",
+   "percent_complete": 5.0,
+   "expected_completion": null,
+   "source_phrase": "aur plastering abhi start hua hai, 5 percent"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "follow_up_question": null
+}
+
+--- Case 7: Hinglish speech with fillers and repetition  ->  PASS
+Report: haan haan sir... woh... Part 4 ka backfill, haan backfill, 80 percent done hai, kal tak ho jayega.
+Extracted:
+{
+ "language": "hinglish",
+ "items": [
+  {
+   "location": "Part 4",
+   "activity": "backfilling",
+   "percent_complete": 80.0,
+   "expected_completion": "2026-12-04",
+   "source_phrase": "Part 4 ka backfill, haan backfill, 80 percent done hai, kal tak ho jayega"
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "follow_up_question": null
+}
+
+--- Case 8: English, road project chainage  ->  PASS
+Report: Wadi bridge at 132+750, EB side, bridge deck casting is 25 percent complete.
+Extracted:
+{
+ "language": "english",
+ "items": [
+  {
+   "location": "Wadi Bridge 132+750, EB side",
+   "activity": "bridge deck casting",
+   "percent_complete": 25.0,
+   "expected_completion": null,
+   "source_phrase": "Wadi bridge at 132+750, EB side, bridge deck casting is 25 percent complete."
+  }
+ ],
+ "corrections": [],
+ "missing": [],
+ "follow_up_question": null
+}
+
+--- Case 9: Hinglish, self-correction of date  ->  FAIL
+Report: Hollow core slab installation 70 percent hai, Friday tak... sorry, Saturday tak complete ho jayega.
+Extracted:
+{
+ "language": "hinglish",
+ "items": [
+  {
+   "location": null,
+   "activity": "hollow core slab installation",
+   "percent_complete": 70.0,
+   "expected_completion": "2026-12-05",
+   "source_phrase": "Hollow core slab installation 70 percent hai, Friday tak... sorry, Saturday tak complete ho jayega."
+  }
+ ],
+ "corrections": [
+  "Friday corrected to Saturday"
+ ],
+ "missing": [
+  "location"
+ ],
+ "follow_up_question": "Yeh hollow core slab installation kaunsi location ya block mein chal raha hai?"
+}
+Problem: did not expect a follow-up question, got 'Yeh hollow core slab installation kaunsi location ya block mein chal raha hai?'
+
+--- Case 10: Hinglish, no activity or location so a follow-up is needed  ->  PASS
+Report: Sir aaj kaam 50 percent ho gaya.
+Extracted:
+{
+ "language": "hinglish",
+ "items": [
+  {
+   "location": null,
+   "activity": null,
+   "percent_complete": 50.0,
+   "expected_completion": null,
+   "source_phrase": "Sir aaj kaam 50 percent ho gaya."
+  }
+ ],
+ "corrections": [],
+ "missing": [
+  "location",
+  "activity"
+ ],
+ "follow_up_question": "Sir kaunsa kaam aur kis location pe 50 percent hua hai?"
+}
+
+RESULT: 8 of 10 correct (need 8) -> PASSED

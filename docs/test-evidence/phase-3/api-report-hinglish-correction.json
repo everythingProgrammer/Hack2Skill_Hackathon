@@ -1,0 +1,31 @@
+{
+    "id": 1,
+    "project_id": 1,
+    "parent_report_id": null,
+    "reporter_name": "Site supervisor",
+    "source": "text",
+    "text": "Part 1 mein piles ka kaam 50 percent... nahi nahi, 60 percent ho gaya hai.",
+    "report_date": "2026-12-04",
+    "created_at": "2026-12-03T20:03:13.266145",
+    "extraction": {
+        "id": 1,
+        "model": "gemini-3.8-flash",
+        "status": "ok",
+        "error": null,
+        "language": "hinglish",
+        "corrections": [
+            "50 percent corrected to 60 percent"
+        ],
+        "missing": [],
+        "follow_up_question": null,
+        "items": [
+            {
+                "location": "Part 1",
+                "activity": "piling work",
+                "percent_complete": 60.0,
+                "expected_completion": null,
+                "source_phrase": "Part 1 mein piles ka kaam 50 percent... nahi nahi, 60 percent ho gaya hai."
+            }
+        ]
+    }
+}

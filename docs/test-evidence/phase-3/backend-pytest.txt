@@ -1,0 +1,29 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.12.13, pytest-9.2.0, pluggy-1.7.0 -- /Users/abhinav/Documents/claude/Hack2Skill_Hackathon/backend/.venv/bin/python3.12
+cachedir: .pytest_cache
+rootdir: /Users/abhinav/Documents/claude/Hack2Skill_Hackathon/backend
+plugins: anyio-4.16.0
+collecting ... collected 19 items
+
+tests/test_health.py::test_health_reports_ok_and_database_reachable PASSED [  5%]
+tests/test_reports.py::test_report_is_saved_and_extraction_stored PASSED [ 10%]
+tests/test_reports.py::test_report_is_kept_when_extraction_fails_and_can_be_retried PASSED [ 15%]
+tests/test_reports.py::test_follow_up_answer_is_a_new_report_linked_to_the_first PASSED [ 21%]
+tests/test_reports.py::test_original_report_text_can_never_be_changed PASSED [ 26%]
+tests/test_reports.py::test_rejects_empty_report PASSED                  [ 31%]
+tests/test_schedule_viewer.py::test_lists_every_activity_with_its_location PASSED [ 36%]
+tests/test_schedule_viewer.py::test_search_by_name PASSED                [ 42%]
+tests/test_schedule_viewer.py::test_search_by_activity_id PASSED         [ 47%]
+tests/test_schedule_viewer.py::test_search_combines_location_and_name PASSED [ 52%]
+tests/test_schedule_viewer.py::test_filter_by_wbs_includes_everything_below_it PASSED [ 57%]
+tests/test_schedule_viewer.py::test_unknown_project_is_404 PASSED        [ 63%]
+tests/test_xer_import.py::test_import_matches_expected_results[TERMINAL BUILDING-AIRPORT.xer-terminal_building_expected.json] PASSED [ 68%]
+tests/test_xer_import.py::test_import_matches_expected_results[Detailed Program.xer-detailed_program_expected.json] PASSED [ 73%]
+tests/test_xer_import.py::test_large_sample_counts_match_raw_tables PASSED [ 78%]
+tests/test_xer_import.py::test_detects_name_encoding[TERMINAL BUILDING-AIRPORT.xer-windows-1252] PASSED [ 84%]
+tests/test_xer_import.py::test_detects_name_encoding[Detailed Program.xer-windows-1256] PASSED [ 89%]
+tests/test_xer_import.py::test_detects_name_encoding[Expressway Project.xer-windows-1252] PASSED [ 94%]
+tests/test_xer_import.py::test_rejects_non_xer_upload PASSED             [100%]
+
+============================== 19 passed in 1.13s ==============================
+JPype: the JVM's signal handlers were replaced while it was running (faulthandler?); restoring them for JVM shutdown.

@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import type { FormEvent } from 'react'
 import { getJson } from './api'
 import type { Health, ProjectSummary } from './api'
+import ReportPanel from './components/ReportPanel'
 import ScheduleViewer from './components/ScheduleViewer'
 
 type CheckState =
@@ -30,7 +31,8 @@ function HealthLine() {
   const javaOk = check.health.java === 'ok'
   return (
     <p data-testid="health" className={javaOk ? 'good small' : 'bad'}>
-      Backend OK (database: {check.health.database}, Java for MPXJ: {check.health.java})
+      Backend OK (database: {check.health.database}, Java for MPXJ: {check.health.java}, Gemini:{' '}
+      {check.health.gemini})
     </p>
   )
 }
@@ -124,6 +126,8 @@ function App() {
           <XerImport onImported={(p) => loadProjects(p.id)} />
         </div>
       </div>
+
+      <ReportPanel projectId={project?.id ?? null} />
 
       {project ? (
         <ScheduleViewer project={project} />
