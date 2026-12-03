@@ -8,8 +8,11 @@ from pydantic import BaseModel, Field
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
+from .api_schedule import WbsTree
 from .db import get_db
-from .models import ExtractedItem, Project, Report, ReportExtraction
+from .matching.embeddings import GeminiEmbedder, get_embedder
+from .matching.service import match_extraction
+from .models import ExtractedItem, ItemMatch, Project, Report, ReportExtraction, WbsNode
 from .reports.extractor import ExtractionError, Extractor, get_extractor
 
 router = APIRouter(prefix="/api/reports", tags=["reports"])
@@ -81,7 +84,42 @@ def _run_extraction(db: Session, report: Report, extractor: Extractor) -> Report
     return extraction
 
 
-def _out(report: Report) -> dict:
+def _match_out(match: Optional[ItemMatch], trees: dict[int, WbsTree], db: Session) -> Optional[dict]:
+    if match is None:
+        return None
+    if match.project_id not in trees:
+        trees[match.project_id] = WbsTree(
+            list(db.scalars(select(WbsNode).where(WbsNode.project_id == match.project_id)))
+        )
+    tree = trees[match.project_id]
+    return {
+        "id": match.id,
+        "band": match.band,
+        "reason": match.reason,
+        "method": match.method,
+        "candidates": [
+            {
+                "rank": c.rank,
+                "score": c.score,
+                "name_score": c.name_score,
+                "location_score": c.location_score,
+                "meaning_score": c.meaning_score,
+                "activity": {
+                    "id": c.activity.id,
+                    "activity_id": c.activity.activity_id,
+                    "name": c.activity.name,
+                    "location": tree.path(c.activity.wbs_id),
+                    "status": c.activity.status,
+                    "percent_complete": round(c.activity.percent_complete, 1),
+                },
+            }
+            for c in match.candidates
+        ],
+    }
+
+
+def _out(report: Report, db: Session, trees: Optional[dict[int, WbsTree]] = None) -> dict:
+    trees = {} if trees is None else trees
     latest = report.extractions[-1] if report.extractions else None
     return {
         "id": report.id,
@@ -110,6 +148,7 @@ def _out(report: Report) -> dict:
                     "percent_complete": i.percent_complete,
                     "expected_completion": i.expected_completion.isoformat() if i.expected_completion else None,
                     "source_phrase": i.source_phrase,
+                    "match": _match_out(i.matches[-1] if i.matches else None, trees, db),
                 }
                 for i in latest.items
             ],
@@ -119,7 +158,10 @@ def _out(report: Report) -> dict:
 
 @router.post("")
 def create_report(
-    body: NewReport, db: Session = Depends(get_db), extractor: Extractor = Depends(get_extractor)
+    body: NewReport,
+    db: Session = Depends(get_db),
+    extractor: Extractor = Depends(get_extractor),
+    embedder: Optional[GeminiEmbedder] = Depends(get_embedder),
 ) -> dict:
     if body.project_id is not None and db.get(Project, body.project_id) is None:
         raise HTTPException(404, "Project not found")
@@ -137,20 +179,46 @@ def create_report(
     db.add(report)
     db.commit()
 
-    _run_extraction(db, report, extractor)
+    extraction = _run_extraction(db, report, extractor)
+    if report.project_id is not None:
+        match_extraction(db, extraction, report.project_id, embedder)
     db.refresh(report)
-    return _out(report)
+    return _out(report, db)
 
 
 @router.post("/{report_id}/extract")
-def re_extract(report_id: int, db: Session = Depends(get_db), extractor: Extractor = Depends(get_extractor)) -> dict:
-    """Run extraction again (e.g. after a failure). Earlier results are kept."""
+def re_extract(
+    report_id: int,
+    db: Session = Depends(get_db),
+    extractor: Extractor = Depends(get_extractor),
+    embedder: Optional[GeminiEmbedder] = Depends(get_embedder),
+) -> dict:
+    """Run extraction again (e.g. after a failure), then matching. Earlier results are kept."""
     report = db.get(Report, report_id)
     if report is None:
         raise HTTPException(404, "Report not found")
-    _run_extraction(db, report, extractor)
+    extraction = _run_extraction(db, report, extractor)
+    if report.project_id is not None:
+        match_extraction(db, extraction, report.project_id, embedder)
     db.refresh(report)
-    return _out(report)
+    return _out(report, db)
+
+
+@router.post("/{report_id}/match")
+def re_match(
+    report_id: int, db: Session = Depends(get_db), embedder: Optional[GeminiEmbedder] = Depends(get_embedder)
+) -> dict:
+    """Match the latest extraction against the schedule again. Earlier matches are kept."""
+    report = db.get(Report, report_id)
+    if report is None:
+        raise HTTPException(404, "Report not found")
+    if report.project_id is None:
+        raise HTTPException(400, "This report isn't linked to a project, so there is no schedule to match against.")
+    if not report.extractions or report.extractions[-1].status != "ok":
+        raise HTTPException(400, "The AI hasn't read this report yet. Use Try again first.")
+    match_extraction(db, report.extractions[-1], report.project_id, embedder)
+    db.refresh(report)
+    return _out(report, db)
 
 
 @router.get("")
@@ -158,4 +226,5 @@ def list_reports(project_id: Optional[int] = None, limit: int = 20, db: Session 
     query = select(Report).order_by(Report.id.desc()).limit(min(limit, 100))
     if project_id is not None:
         query = query.where(Report.project_id == project_id)
-    return [_out(r) for r in db.scalars(query)]
+    trees: dict[int, WbsTree] = {}
+    return [_out(r, db, trees) for r in db.scalars(query)]

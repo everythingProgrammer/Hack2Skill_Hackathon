@@ -74,6 +74,8 @@ cd backend && source .venv/bin/activate && python -m tests.eval.run_extraction_e
 
 Results are written to `docs/test-evidence/phase-3/extraction-eval.txt`.
 
+Phase 4 match test: from backend/, `python -m tests.eval.run_match_eval` (add `--embeddings` to include Gemini embeddings)
+
 Vertex AI can be used instead of a key: set `GOOGLE_GENAI_USE_VERTEXAI`, `GOOGLE_CLOUD_PROJECT` and
 `GOOGLE_CLOUD_LOCATION` (see `.env.example`) and run `gcloud auth application-default login` once.
 The default model is `gemini-3.8-flash` (`gemini-2.5-flash` is no longer served on new projects); change it with `GEMINI_MODEL`.

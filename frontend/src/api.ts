@@ -40,12 +40,37 @@ export async function getJson<T>(url: string): Promise<T> {
   return (await res.json()) as T
 }
 
+export type MatchCandidate = {
+  rank: number
+  score: number
+  name_score: number | null
+  location_score: number | null
+  meaning_score: number | null
+  activity: {
+    id: number
+    activity_id: string
+    name: string
+    location: string
+    status: string
+    percent_complete: number
+  }
+}
+
+export type ItemMatch = {
+  id: number
+  band: 'high' | 'medium' | 'low'
+  reason: string
+  method: string
+  candidates: MatchCandidate[]
+}
+
 export type ExtractedItem = {
   location: string | null
   activity: string | null
   percent_complete: number | null
   expected_completion: string | null
   source_phrase: string
+  match: ItemMatch | null
 }
 
 export type Extraction = {

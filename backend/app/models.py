@@ -144,3 +144,58 @@ class ExtractedItem(Base):
     source_phrase: Mapped[str] = mapped_column(String)
 
     extraction: Mapped[ReportExtraction] = relationship(back_populates="items")
+    matches: Mapped[list["ItemMatch"]] = relationship(order_by="ItemMatch.id")
+
+
+# ---------------------------------------------------------------- Phase 4: matching
+
+
+class ItemMatch(Base):
+    """One matching run for an extracted item: its band and top candidates.
+
+    Matching again (e.g. after a re-import) adds a new row; old ones are kept.
+    A match is only a suggestion. Nothing changes in the schedule until the
+    planner approves it (Phase 5).
+    """
+
+    __tablename__ = "item_matches"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    extracted_item_id: Mapped[int] = mapped_column(ForeignKey("extracted_items.id"), index=True)
+    project_id: Mapped[int] = mapped_column(ForeignKey("projects.id"))
+    band: Mapped[str] = mapped_column(String(10))  # high / medium / low
+    reason: Mapped[str] = mapped_column(String)
+    method: Mapped[str] = mapped_column(String(20))  # "fuzzy" or "fuzzy+meaning"
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=lambda: datetime.now(timezone.utc))
+
+    candidates: Mapped[list["MatchCandidate"]] = relationship(
+        back_populates="match", cascade="all, delete-orphan", order_by="MatchCandidate.rank"
+    )
+
+
+class MatchCandidate(Base):
+    __tablename__ = "match_candidates"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    match_id: Mapped[int] = mapped_column(ForeignKey("item_matches.id"), index=True)
+    activity_id: Mapped[int] = mapped_column(ForeignKey("activities.id"))
+    rank: Mapped[int] = mapped_column(Integer)
+    score: Mapped[float] = mapped_column(Float)  # 0-100 ranking signal, not a probability
+    name_score: Mapped[Optional[float]] = mapped_column(Float)
+    location_score: Mapped[Optional[float]] = mapped_column(Float)
+    meaning_score: Mapped[Optional[float]] = mapped_column(Float)
+
+    match: Mapped[ItemMatch] = relationship(back_populates="candidates")
+    activity: Mapped[Activity] = relationship()
+
+
+class ActivityEmbedding(Base):
+    """Cached Gemini embedding of an activity's "name at location" text."""
+
+    __tablename__ = "activity_embeddings"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    activity_id: Mapped[int] = mapped_column(ForeignKey("activities.id"), index=True)
+    model: Mapped[str] = mapped_column(String(100))
+    text: Mapped[str] = mapped_column(String)
+    vector: Mapped[list] = mapped_column(JSON)

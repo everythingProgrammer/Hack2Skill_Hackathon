@@ -249,3 +249,57 @@ button.link {
   border-radius: 4px;
   min-width: min(320px, 70vw);
 }
+.item-row td {
+  border-bottom: 0;
+}
+.match-row td {
+  padding-top: 0;
+}
+.matches {
+  border-left: 3px solid var(--rule);
+  padding-left: 10px;
+}
+.match-head {
+  margin: 0 0 4px;
+}
+.matches ol {
+  margin: 0;
+  padding-left: 22px;
+}
+.matches li {
+  margin: 2px 0;
+}
+.matches li.suggested {
+  font-weight: 600;
+}
+.score {
+  display: inline-block;
+  min-width: 28px;
+  margin-left: 8px;
+  padding: 0 5px;
+  border: 1px solid #b8c4cc;
+  border-radius: 3px;
+  font-size: 12px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  cursor: help;
+}
+.band {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 2px 6px;
+  border-radius: 3px;
+  white-space: nowrap;
+}
+.band.high {
+  background: #dcefe2;
+  color: #1d6b3a;
+}
+.band.medium {
+  background: #fff1cc;
+  color: #6b4b00;
+}
+.band.low {
+  background: #fbe3e1;
+  color: #8c1d16;
+}

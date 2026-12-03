@@ -1,0 +1,189 @@
+{
+ "about": "Phase 4 match test set. Each case is what the AI extracted from a report (location + activity). 'expect' is the activity the planner would choose; 'expect_band: low' marks vague reports that must NOT be suggested. 'expect_band: medium' with 'expect_among' marks reports that fit two activities equally; the planner must pick. Cases 16-22 were written before tuning was finished, as a check that the rules generalise.",
+ "cases": [
+  {
+   "id": 1,
+   "xer": "TERMINAL BUILDING-AIRPORT.xer",
+   "said": "Building A Part 3 ke first floor pe slab ka kaam 60 percent",
+   "location": "Building A, Part 3, First Floor",
+   "activity": "slab casting",
+   "expect": "BA-P3-140"
+  },
+  {
+   "id": 2,
+   "xer": "TERMINAL BUILDING-AIRPORT.xer",
+   "said": "Part 1 mein piling 60 percent",
+   "location": "Part 1",
+   "activity": "piling",
+   "expect": "BA-P1-30"
+  },
+  {
+   "id": 3,
+   "xer": "TERMINAL BUILDING-AIRPORT.xer",
+   "said": "Part 2 ground floor columns 40 percent",
+   "location": "Part 2, Ground Floor",
+   "activity": "columns",
+   "expect": "BA-P2-140"
+  },
+  {
+   "id": 4,
+   "xer": "TERMINAL BUILDING-AIRPORT.xer",
+   "said": "Part 4 first floor ke columns complete",
+   "location": "Building A, Part 4, 1st floor",
+   "activity": "column work",
+   "expect": "BA-P4-160"
+  },
+  {
+   "id": 5,
+   "xer": "TERMINAL BUILDING-AIRPORT.xer",
+   "said": "Part 1 basement 1 hollow core slab 20 percent",
+   "location": "Part 1, First Basement",
+   "activity": "hollow core slab",
+   "expect": "BA-P1-140"
+  },
+  {
+   "id": 6,
+   "xer": "TERMINAL BUILDING-AIRPORT.xer",
+   "said": "Part 4 foundation backfilling done",
+   "location": "Part 4 foundations",
+   "activity": "backfilling",
+   "expect": "BA-P4-60"
+  },
+  {
+   "id": 7,
+   "xer": "TERMINAL BUILDING-AIRPORT.xer",
+   "said": "Part 3 excavation till plus 3 level 70 percent",
+   "location": "Part 3",
+   "activity": "excavation till level +3",
+   "expect": "BA-P3-10"
+  },
+  {
+   "id": 8,
+   "xer": "TERMINAL BUILDING-AIRPORT.xer",
+   "said": "Part 2 second basement RC SOG pour 50 percent",
+   "location": "Part 2, second basement",
+   "activity": "RCC slab on grade",
+   "expect": "BA-P2-110"
+  },
+  {
+   "id": 9,
+   "xer": "Expressway Project.xer",
+   "said": "Wadi bridge east bound pier 3 pile cap concreting done",
+   "location": "Wadi Bridge 132+750, EB, Pier P3",
+   "activity": "pile cap concreting",
+   "expect": "BEW/ST/WB4/1470"
+  },
+  {
+   "id": 10,
+   "xer": "Expressway Project.xer",
+   "said": "Overpass 14 piling 30 percent",
+   "location": "Overpass 14",
+   "activity": "piling",
+   "expect": "BEW/ST/PL/2120"
+  },
+  {
+   "id": 11,
+   "xer": "Expressway Project.xer",
+   "said": "Chainage 91+200 pe clearing and grubbing complete",
+   "location": "Chainage 91+200",
+   "activity": "clearing and grubbing",
+   "expect": "BEW/RD1/EW/1040"
+  },
+  {
+   "id": 12,
+   "xer": "TERMINAL BUILDING-AIRPORT.xer",
+   "said": "columns ka kaam 50 percent",
+   "location": null,
+   "activity": "columns",
+   "expect_band": "low"
+  },
+  {
+   "id": 13,
+   "xer": "TERMINAL BUILDING-AIRPORT.xer",
+   "said": "Part 3 mein kaam chal raha hai",
+   "location": "Part 3",
+   "activity": null,
+   "expect_band": "low"
+  },
+  {
+   "id": 14,
+   "xer": "TERMINAL BUILDING-AIRPORT.xer",
+   "said": "Building A slab works 40 percent",
+   "location": "Building A",
+   "activity": "slab works",
+   "expect_band": "low"
+  },
+  {
+   "id": 15,
+   "xer": "TERMINAL BUILDING-AIRPORT.xer",
+   "said": "Part 9 painting 20 percent",
+   "location": "Part 9",
+   "activity": "painting",
+   "expect_band": "low"
+  },
+  {
+   "id": 16,
+   "xer": "TERMINAL BUILDING-AIRPORT.xer",
+   "said": "Building A first floor slab 50 percent",
+   "location": "Building A, First Floor",
+   "activity": "slab",
+   "expect_band": "medium",
+   "expect_among": [
+    "BA-P3-140",
+    "BA-P4-170"
+   ]
+  },
+  {
+   "id": 17,
+   "xer": "TERMINAL BUILDING-AIRPORT.xer",
+   "said": "Part 2 mein RC footings complete",
+   "location": "Part 2",
+   "activity": "RC footings",
+   "expect": "BA-P2-40"
+  },
+  {
+   "id": 18,
+   "xer": "TERMINAL BUILDING-AIRPORT.xer",
+   "said": "Part 3 insulation 80 percent",
+   "location": "Part 3",
+   "activity": "insulation",
+   "expect": "BA-P3-50"
+  },
+  {
+   "id": 19,
+   "xer": "TERMINAL BUILDING-AIRPORT.xer",
+   "said": "LB beams Part 2 basement 1 started, 10 percent",
+   "location": "Part 2, Basement 1",
+   "activity": "LB beams",
+   "expect": "BA-P2-130"
+  },
+  {
+   "id": 20,
+   "xer": "Expressway Project.xer",
+   "said": "Interchange 8 pe piling 45 percent",
+   "location": "Interchange 8",
+   "activity": "piling",
+   "expect": "BEW/ST/PL/2150"
+  },
+  {
+   "id": 21,
+   "xer": "Expressway Project.xer",
+   "said": "Westbound pier 5 shuttering aur concreting 70 percent",
+   "location": "Wadi Bridge, westbound, Pier 5",
+   "activity": "pier formwork and concreting",
+   "expect": "BEW/ST/WB4/1830"
+  },
+  {
+   "id": 22,
+   "xer": "Expressway Project.xer",
+   "said": "Wadi bridge pier 5 pile head breaking done",
+   "location": "Wadi Bridge, Pier 5",
+   "activity": "pile head breaking",
+   "expect_band": "medium",
+   "expect_among": [
+    "BEW/ST/WB4/1080",
+    "BEW/ST/WB4/1570"
+   ]
+  }
+ ]
+}

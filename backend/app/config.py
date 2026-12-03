@@ -33,3 +33,7 @@ def gemini_status() -> str:
     if USE_VERTEX_AI:
         return f"Vertex AI ({GOOGLE_CLOUD_PROJECT or 'no project set'})"
     return "key set" if GEMINI_API_KEY else "no key (add GEMINI_API_KEY to .env)"
+
+# Phase 4: matching. Embeddings add a "meaning" score; set MATCH_USE_EMBEDDINGS=false to turn off.
+EMBEDDING_MODEL = os.getenv("EMBEDDING_MODEL", "text-embedding-005")
+MATCH_USE_EMBEDDINGS = os.getenv("MATCH_USE_EMBEDDINGS", "true").lower() in ("1", "true", "yes")
