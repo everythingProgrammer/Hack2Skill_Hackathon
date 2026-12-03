@@ -44,6 +44,8 @@ then follow brew's note to link it, or set `JAVA_HOME` to its path.
 4. Open http://localhost:5173. It should say **Backend OK (database: ok, Java for MPXJ: ok)**.
    Choose one of the sample `.xer` files and press Import.
 
+Roles: pick Ravi Kumar (supervisor) or Anita Sharma (planner) at the top of the page; add ?as=planner to the address to open as planner.
+
 ## Schedules: file-based today
 
 We don't have a live Primavera P6 connection. Schedules come from `.xer` files

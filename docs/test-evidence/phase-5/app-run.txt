@@ -1,0 +1,81 @@
+Phase 5 app run on the Mac (real Gemini via Vertex), user's own uvicorn --reload on :8000
+Project 1 = Terminal Building 2
+
+[a] GET /api/projects/1/activities
+  -> HTTP 200 in 0.0s
+  saved 66 activities to /tmp/before.json
+
+[b] POST /api/reports  (X-SiteSync-Role: supervisor X-SiteSync-User: Ravi Kumar)
+  body: {"project_id": 1, "reporter_name": "Ravi Kumar", "text": "Part 3 ke first floor pe slab ka kaam 60 percent ho gaya, Part 1 mein piles ka kaam 60 percent, aur columns ka kaam 40 percent ho gaya"}
+  -> HTTP 200 in 9.2s
+  report id 13
+
+[c] GET /api/review/queue?project_id=1
+  -> HTTP 200 in 0.0s
+  queue has 11 entries, 3 from report 13
+  item 15: 'slab work' @ 'Part 3, First Floor' 60.0% -> band high, top BA-P3-140 Slab Works (Building A › Part 3 › First Floor)
+  item 16: 'piling work' @ 'Part 1' 60.0% -> band high, top BA-P1-30 Piles Work (Building A › Part 1 › Foundations (-1.4))
+  item 17: 'column work' @ 'Part 1' 40.0% -> band high, top BA-P1-110 Columns (Building A › Part 1 › First Basement Floor)
+
+[d] POST /api/review/items/15/decision
+  body: {"decision": "approve", "activity_id": 47}
+  -> HTTP 403 in 0.0s
+  expected 403, got 403
+
+[e1] POST /api/review/items/15/decision  (X-SiteSync-Role: planner X-SiteSync-User: Anita Sharma)
+  body: {"decision": "approve", "activity_id": 47}
+  -> HTTP 200 in 0.0s
+  approve slab -> 200
+
+[e2] POST /api/review/items/16/decision  (X-SiteSync-Role: planner X-SiteSync-User: Anita Sharma)
+  body: {"decision": "reject", "note": "Demo: rejected"}
+  -> HTTP 200 in 0.0s
+  reject piles -> 200
+
+[e3] POST /api/review/items/17/decision  (X-SiteSync-Role: planner X-SiteSync-User: Anita Sharma)
+  body: {"decision": "clarify", "note": "Which part and floor are the columns on?"}
+  -> HTTP 200 in 0.0s
+  clarify columns -> 200
+
+[e4] POST /api/review/items/15/decision  (X-SiteSync-Role: planner X-SiteSync-User: Anita Sharma)
+  body: {"decision": "approve", "activity_id": 47}
+  -> HTTP 409 in 0.0s
+  approve slab again: expected 409, got 409
+
+[f] GET /api/projects/1/activities
+  -> HTTP 200 in 0.0s
+  schedule identical before/after: True
+
+[g1] GET /api/review/questions?project_id=1&reporter_name=Ravi%20Kumar
+  -> HTTP 200 in 0.0s
+  open question 4 on report 13: 'Which part and floor are the columns on?' by Anita Sharma
+
+[h1] POST /api/reports  (X-SiteSync-Role: supervisor X-SiteSync-User: Ravi Kumar)
+  body: {"project_id": 1, "reporter_name": "Ravi Kumar", "text": "Part 4 first floor", "parent_report_id": 13}
+  -> HTTP 200 in 8.9s
+  answer report id 14, parent 13
+
+[h2] GET /api/review/questions?project_id=1&reporter_name=Ravi%20Kumar
+  -> HTTP 200 in 0.0s
+  open questions now: 0
+
+[h3] GET /api/review/queue?project_id=1
+  -> HTTP 200 in 0.0s
+  new item 18: 'slab work' @ 'Part 3, First Floor' 60.0% -> band high, top BA-P3-140 Slab Works (Building A › Part 3 › First Floor)
+  new item 19: 'piling work' @ 'Part 1' 60.0% -> band high, top BA-P1-30 Piles Work (Building A › Part 1 › Foundations (-1.4))
+  new item 20: 'columns work' @ 'Part 4, First Floor' 40.0% -> band high, top BA-P4-160 Columns (Building A › Part 4 › First Floor)
+  items from report 13 still in queue: 0
+
+[i] GET /api/review/decisions?project_id=1
+  -> HTTP 200 in 0.0s
+  #4 clarify: proposed BA-P1-110 40.0% (band high); approved None None; original None; planner Anita Sharma; at 2026-12-03T20:56:58.067110; note 'Which part and floor are the columns on?'
+  #3 reject: proposed BA-P1-30 60.0% (band high); approved None None; original None; planner Anita Sharma; at 2026-12-03T20:56:58.063493; note 'Demo: rejected'
+  #2 approve: proposed BA-P3-140 60.0% (band high); approved BA-P3-140 60.0; original {'percent_complete': 0.0, 'status': 'NOT_STARTED', 'start': '2013-01-28T08:00:00', 'finish': '2013-02-26T17:00:00'}; planner Anita Sharma; at 2026-12-03T20:56:58.060254; note None
+
+Notes
+- cmp /tmp/before.json /tmp/after.json: identical (66 activities, approving and rejecting changed nothing).
+- Report 12 is an earlier run of this same flow: my script stopped after approving its slab item
+  (it looked for the word "pile" but Gemini wrote "piling work"). Its piles and columns items were left in the queue.
+- Columns came back high (BA-P1-110, Part 1) instead of the expected low: Gemini carried "Part 1" over from the piles phrase.
+- The answer (report 14) is read together with report 13, so Gemini read all three items again: slab and piles
+  (already approved / rejected on report 13) are back in the queue as new items 18 and 19, next to columns -> BA-P4-160.

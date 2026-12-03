@@ -199,3 +199,54 @@ class ActivityEmbedding(Base):
     model: Mapped[str] = mapped_column(String(100))
     text: Mapped[str] = mapped_column(String)
     vector: Mapped[list] = mapped_column(JSON)
+
+
+# ---------------------------------------------------------------- Phase 5: planner review
+
+
+class PlannerDecision(Base):
+    """The planner's decision on one extracted item. Written once, never changed (audit record).
+
+    approve   the planner chose the activity and the values to apply (applied to the
+              schedule in Phase 6; approving alone changes nothing)
+    reject    nothing will change
+    clarify   sent back to the supervisor with a question; their answer is a new report
+    """
+
+    __tablename__ = "planner_decisions"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    extracted_item_id: Mapped[int] = mapped_column(ForeignKey("extracted_items.id"), index=True)
+    report_id: Mapped[int] = mapped_column(ForeignKey("reports.id"), index=True)
+    match_id: Mapped[Optional[int]] = mapped_column(ForeignKey("item_matches.id"))
+    decision: Mapped[str] = mapped_column(String(10))  # approve / reject / clarify
+    planner_name: Mapped[str] = mapped_column(String(100))
+    note: Mapped[Optional[str]] = mapped_column(String)  # reason, or the question for the supervisor
+    decided_at: Mapped[datetime] = mapped_column(DateTime, default=lambda: datetime.now(timezone.utc))
+
+    # What the report proposed (as extracted), and the top suggested activity.
+    proposed_activity_id: Mapped[Optional[int]] = mapped_column(ForeignKey("activities.id"))
+    proposed_band: Mapped[Optional[str]] = mapped_column(String(10))
+    proposed_percent: Mapped[Optional[float]] = mapped_column(Float)
+    proposed_finish: Mapped[Optional[date]] = mapped_column(Date)
+
+    # What the planner approved (approve only).
+    activity_id: Mapped[Optional[int]] = mapped_column(ForeignKey("activities.id"))
+    approved_percent: Mapped[Optional[float]] = mapped_column(Float)
+    approved_finish: Mapped[Optional[date]] = mapped_column(Date)
+
+    # The chosen activity's values at decision time, before any change.
+    original_percent: Mapped[Optional[float]] = mapped_column(Float)
+    original_status: Mapped[Optional[str]] = mapped_column(String(20))
+    original_start: Mapped[Optional[datetime]] = mapped_column(DateTime)
+    original_finish: Mapped[Optional[datetime]] = mapped_column(DateTime)
+
+    activity: Mapped[Optional[Activity]] = relationship(foreign_keys=[activity_id])
+    proposed_activity: Mapped[Optional[Activity]] = relationship(foreign_keys=[proposed_activity_id])
+    item: Mapped[ExtractedItem] = relationship()
+    report: Mapped[Report] = relationship()
+
+
+@event.listens_for(PlannerDecision, "before_update")
+def _decisions_are_read_only(mapper, connection, target: PlannerDecision) -> None:
+    raise ValueError("Planner decisions are an audit record and are never changed.")

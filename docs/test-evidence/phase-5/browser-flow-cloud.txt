@@ -1,0 +1,11 @@
+Phase 5 browser click-through, run in the cloud workspace (Chromium via Playwright).
+Gemini was replaced by a fixed stand-in reader so the run needs no credits; matching and review are the real code.
+Script: browser-flow.js
+
+supervisor: report sent, waiting lines = 3
+planner: queue items = 3
+low card note prefilled: Columns kaunse part aur floor pe hain?
+schedule unchanged after approve + reject: true
+audit rows = 3
+planner queue after answer: BA-P4-160 Columns · Building A › Part 4 › First Floor · now 0% (score 100)
+band: High: suggested

@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react'
 import type { FormEvent } from 'react'
-import { getJson } from './api'
-import type { Health, ProjectSummary } from './api'
+import { getJson, setIdentity } from './api'
+import type { DemoUser, Health, ProjectSummary } from './api'
 import ReportPanel from './components/ReportPanel'
+import ReviewQueue from './components/ReviewQueue'
 import ScheduleViewer from './components/ScheduleViewer'
 
 type CheckState =
@@ -80,7 +81,64 @@ function XerImport({ onImported }: { onImported: (p: ProjectSummary) => void }) 
   )
 }
 
+const ROLE_KEY = 'sitesync-role'
+
+function readSavedRole(): string | null {
+  // ?as=planner or ?as=supervisor in the address picks the role (handy for screenshots and demos).
+  const fromUrl = new URLSearchParams(window.location.search).get('as')
+  if (fromUrl) return fromUrl
+  try {
+    return localStorage.getItem(ROLE_KEY)
+  } catch {
+    return null
+  }
+}
+
+function RoleBar({ users, user, onPick }: { users: DemoUser[]; user: DemoUser | null; onPick: (u: DemoUser) => void }) {
+  return (
+    <div className="role-bar" data-testid="role-bar">
+      <span className="note">Using SiteSync as:</span>
+      {users.map((u) => (
+        <button
+          key={u.role}
+          type="button"
+          className={user?.role === u.role ? 'role on' : 'role'}
+          aria-pressed={user?.role === u.role}
+          onClick={() => onPick(u)}
+        >
+          {u.name} <span className="note">({u.title})</span>
+        </button>
+      ))}
+      <span className="note">Demo users, no password. Real logins come later.</span>
+    </div>
+  )
+}
+
 function App() {
+  const [users, setUsers] = useState<DemoUser[]>([])
+  const [user, setUser] = useState<DemoUser | null>(null)
+
+  useEffect(() => {
+    getJson<DemoUser[]>('/api/users')
+      .then((list) => {
+        setUsers(list)
+        const saved = list.find((u) => u.role === readSavedRole()) ?? list[0] ?? null
+        setIdentity(saved)
+        setUser(saved)
+      })
+      .catch(() => setUsers([]))
+  }, [])
+
+  function pick(u: DemoUser) {
+    setIdentity(u)
+    setUser(u)
+    try {
+      localStorage.setItem(ROLE_KEY, u.role)
+    } catch {
+      /* private window: the choice just isn't remembered */
+    }
+  }
+
   const [projects, setProjects] = useState<ProjectSummary[]>([])
   const [selectedId, setSelectedId] = useState<number | null>(null)
 
@@ -103,6 +161,7 @@ function App() {
         <h1>SiteSync AI</h1>
         <HealthLine />
       </header>
+      <RoleBar users={users} user={user} onPick={pick} />
 
       <div className="panel">
         <h2>Schedule</h2>
@@ -127,7 +186,11 @@ function App() {
         </div>
       </div>
 
-      <ReportPanel projectId={project?.id ?? null} />
+      {user?.role === 'planner' ? (
+        <ReviewQueue projectId={project?.id ?? null} />
+      ) : user ? (
+        <ReportPanel key={user.name} projectId={project?.id ?? null} userName={user.name} />
+      ) : null}
 
       {project ? (
         <ScheduleViewer project={project} />

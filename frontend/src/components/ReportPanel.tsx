@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import type { FormEvent } from 'react'
 import { getJson, postJson } from '../api'
-import type { ItemMatch, Report } from '../api'
+import type { DecisionBrief, ItemMatch, OpenQuestion, Report } from '../api'
 
 const EXAMPLES = [
   'Building A ke ground floor pe columns ka kaam 40 percent ho gaya hai, agle Monday tak khatam ho jayega.',
@@ -18,6 +18,29 @@ const BAND_TEXT = {
   high: 'High: suggested',
   medium: 'Medium: planner picks',
   low: 'Low: needs clarification',
+}
+
+function DecisionLine({ d }: { d: DecisionBrief | null }) {
+  if (!d) return <p className="note">Waiting for the planner's review.</p>
+  if (d.decision === 'approve')
+    return (
+      <p className="decision-line">
+        <span className="decision approve">Approved</span> by {d.planner_name}: {d.activity_id} to {d.approved_percent}%
+        (applied to the schedule in the next step)
+      </p>
+    )
+  if (d.decision === 'reject')
+    return (
+      <p className="decision-line">
+        <span className="decision reject">Rejected</span> by {d.planner_name}
+        {d.note ? `: ${d.note}` : ''}
+      </p>
+    )
+  return (
+    <p className="decision-line">
+      <span className="decision clarify">Sent back</span> by {d.planner_name}: “{d.note}”
+    </p>
+  )
 }
 
 function Matches({ match }: { match: ItemMatch | null }) {
@@ -110,6 +133,7 @@ function ExtractionCard({
                 <tr key={`${n}-m`} className="match-row">
                   <td colSpan={5}>
                     <Matches match={i.match} />
+                    {i.match && <DecisionLine d={i.decision} />}
                   </td>
                 </tr>,
               ])}
@@ -131,7 +155,7 @@ function ExtractionCard({
           Corrections heard: {ex.corrections.join('; ')}
         </p>
       )}
-      {ex.follow_up_question && (
+      {ex.follow_up_question && !ex.items.some((i) => i.decision?.decision === 'clarify') && (
         <form
           className="follow-up"
           onSubmit={async (e) => {
@@ -157,8 +181,48 @@ function ExtractionCard({
   )
 }
 
-export default function ReportPanel({ projectId }: { projectId: number | null }) {
-  const [name, setName] = useState('Site supervisor')
+function PlannerQuestions({
+  questions,
+  onAnswer,
+}: {
+  questions: OpenQuestion[]
+  onAnswer: (reportId: number, text: string) => Promise<void>
+}) {
+  const [answers, setAnswers] = useState<Record<number, string>>({})
+  if (questions.length === 0) return null
+  return (
+    <div className="questions" data-testid="planner-questions">
+      <h3>Questions from the planner ({questions.length})</h3>
+      {questions.map((q) => (
+        <form
+          key={q.decision_id}
+          className="follow-up"
+          onSubmit={async (e) => {
+            e.preventDefault()
+            const text = (answers[q.decision_id] ?? '').trim()
+            if (!text) return
+            await onAnswer(q.report.id, text)
+            setAnswers((a) => ({ ...a, [q.decision_id]: '' }))
+          }}
+        >
+          <p dir="auto">
+            On your report “{q.report.text}”, <b>{q.planner_name}</b> asks: <b>{q.question}</b>
+          </p>
+          <input
+            value={answers[q.decision_id] ?? ''}
+            onChange={(e) => setAnswers((a) => ({ ...a, [q.decision_id]: e.target.value }))}
+            placeholder="Type the answer"
+          />
+          <button type="submit">Send answer</button>
+        </form>
+      ))}
+    </div>
+  )
+}
+
+export default function ReportPanel({ projectId, userName }: { projectId: number | null; userName: string }) {
+  const [name, setName] = useState(userName)
+  const [questions, setQuestions] = useState<OpenQuestion[]>([])
   const [text, setText] = useState('')
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
@@ -169,6 +233,11 @@ export default function ReportPanel({ projectId }: { projectId: number | null })
     getJson<Report[]>(`/api/reports${q}`)
       .then(setReports)
       .catch(() => setReports([]))
+    if (projectId)
+      getJson<OpenQuestion[]>(`/api/review/questions?project_id=${projectId}&reporter_name=${encodeURIComponent(name)}`)
+        .then(setQuestions)
+        .catch(() => setQuestions([]))
+    else setQuestions([])
   }
   useEffect(load, [projectId])
 
@@ -237,6 +306,8 @@ export default function ReportPanel({ projectId }: { projectId: number | null })
         </button>
         {error && <p className="bad">{error}</p>}
       </form>
+
+      <PlannerQuestions questions={questions} onAnswer={(id, text) => send({ text, parent_report_id: id })} />
 
       {reports.length > 0 && <h3>Recent reports</h3>}
       {reports.map((r) => (

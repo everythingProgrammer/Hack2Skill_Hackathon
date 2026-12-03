@@ -12,7 +12,7 @@ from .api_schedule import WbsTree
 from .db import get_db
 from .matching.embeddings import GeminiEmbedder, get_embedder
 from .matching.service import match_extraction
-from .models import ExtractedItem, ItemMatch, Project, Report, ReportExtraction, WbsNode
+from .models import ExtractedItem, ItemMatch, PlannerDecision, Project, Report, ReportExtraction, WbsNode
 from .reports.extractor import ExtractionError, Extractor, get_extractor
 
 router = APIRouter(prefix="/api/reports", tags=["reports"])
@@ -42,6 +42,14 @@ def _text_for_ai(db: Session, report: Report) -> str:
         return report.text
     parent = db.get(Report, report.parent_report_id)
     question = parent.extractions[-1].follow_up_question if parent and parent.extractions else None
+    # A question from the planner (Phase 5) wins over the AI's own follow-up question.
+    asked = db.scalar(
+        select(PlannerDecision)
+        .where(PlannerDecision.report_id == report.parent_report_id, PlannerDecision.decision == "clarify")
+        .order_by(PlannerDecision.id.desc())
+    )
+    if asked is not None:
+        question = asked.note
     return (
         f"Earlier report: {parent.text if parent else ''}\n"
         f"Question asked: {question or '(none)'}\n"
@@ -118,6 +126,20 @@ def _match_out(match: Optional[ItemMatch], trees: dict[int, WbsTree], db: Sessio
     }
 
 
+def _decision_brief(db: Session, item_id: int) -> Optional[dict]:
+    d = db.scalar(select(PlannerDecision).where(PlannerDecision.extracted_item_id == item_id))
+    if d is None:
+        return None
+    return {
+        "decision": d.decision,
+        "planner_name": d.planner_name,
+        "note": d.note,
+        "decided_at": d.decided_at.isoformat(),
+        "activity_id": d.activity.activity_id if d.activity else None,
+        "approved_percent": d.approved_percent,
+    }
+
+
 def _out(report: Report, db: Session, trees: Optional[dict[int, WbsTree]] = None) -> dict:
     trees = {} if trees is None else trees
     latest = report.extractions[-1] if report.extractions else None
@@ -149,6 +171,7 @@ def _out(report: Report, db: Session, trees: Optional[dict[int, WbsTree]] = None
                     "expected_completion": i.expected_completion.isoformat() if i.expected_completion else None,
                     "source_phrase": i.source_phrase,
                     "match": _match_out(i.matches[-1] if i.matches else None, trees, db),
+                    "decision": _decision_brief(db, i.id),
                 }
                 for i in latest.items
             ],

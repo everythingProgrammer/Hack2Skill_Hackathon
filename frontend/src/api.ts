@@ -71,6 +71,16 @@ export type ExtractedItem = {
   expected_completion: string | null
   source_phrase: string
   match: ItemMatch | null
+  decision: DecisionBrief | null
+}
+
+export type DecisionBrief = {
+  decision: 'approve' | 'reject' | 'clarify'
+  planner_name: string
+  note: string | null
+  decided_at: string
+  activity_id: string | null
+  approved_percent: number | null
 }
 
 export type Extraction = {
@@ -97,10 +107,76 @@ export type Report = {
   extraction: Extraction | null
 }
 
+// ---------------------------------------------------------------- Phase 5: roles and review
+
+export type Role = 'supervisor' | 'planner'
+export type DemoUser = { role: Role; name: string; title: string }
+
+// Who is using the page. Sent with every POST; real logins can replace this later.
+let identity: { role: Role; name: string } | null = null
+export function setIdentity(user: DemoUser | null) {
+  identity = user ? { role: user.role, name: user.name } : null
+}
+
+export type ReportRef = {
+  id: number
+  parent_report_id: number | null
+  reporter_name: string
+  text: string
+  report_date: string
+  created_at: string
+}
+
+export type ItemValues = {
+  location: string | null
+  activity: string | null
+  percent_complete: number | null
+  expected_completion: string | null
+  source_phrase: string
+}
+
+export type QueueEntry = {
+  item_id: number
+  report: ReportRef
+  item: ItemValues
+  follow_up_question: string | null
+  match: ItemMatch
+}
+
+type ActivityRef = { id: number; activity_id: string; name: string; location: string }
+
+export type DecisionRecord = {
+  id: number
+  item_id: number
+  decision: 'approve' | 'reject' | 'clarify'
+  planner_name: string
+  decided_at: string
+  note: string | null
+  report: ReportRef
+  item: ItemValues
+  proposed: { band: string | null; activity: ActivityRef | null; percent_complete: number | null; expected_finish: string | null }
+  approved: { activity: ActivityRef; percent_complete: number; expected_finish: string | null } | null
+  original: { percent_complete: number; status: string; start: string | null; finish: string | null } | null
+}
+
+export type OpenQuestion = {
+  decision_id: number
+  question: string
+  planner_name: string
+  asked_at: string
+  report: ReportRef
+  item: ItemValues
+}
+
 export async function postJson<T>(url: string, body: unknown): Promise<T> {
+  const headers: Record<string, string> = { 'Content-Type': 'application/json' }
+  if (identity) {
+    headers['X-SiteSync-Role'] = identity.role
+    headers['X-SiteSync-User'] = identity.name
+  }
   const res = await fetch(url, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+    headers,
     body: JSON.stringify(body),
   })
   const data = await res.json()
