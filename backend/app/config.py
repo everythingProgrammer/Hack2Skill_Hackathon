@@ -19,7 +19,7 @@ DATABASE_URL = os.getenv(
 
 # Needed from Phase 3 for report extraction.
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "")
-GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-2.5-flash")
+GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-3.8-flash")
 
 # Alternative to an API key: Gemini through Vertex AI on a Google Cloud project
 # (billed to that project's billing account, so Cloud credits apply).

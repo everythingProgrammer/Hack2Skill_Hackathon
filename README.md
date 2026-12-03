@@ -76,4 +76,4 @@ Results are written to `docs/test-evidence/phase-3/extraction-eval.txt`.
 
 Vertex AI can be used instead of a key: set `GOOGLE_GENAI_USE_VERTEXAI`, `GOOGLE_CLOUD_PROJECT` and
 `GOOGLE_CLOUD_LOCATION` (see `.env.example`) and run `gcloud auth application-default login` once.
-If `gemini-2.5-flash` is not available on your project, set `GEMINI_MODEL` (the Phase 3 run used `gemini-3.8-flash`).
+The default model is `gemini-3.8-flash` (`gemini-2.5-flash` is no longer served on new projects); change it with `GEMINI_MODEL`.

@@ -14,14 +14,37 @@ function formatDate(iso: string | null): string {
   return new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })
 }
 
-function ExtractionCard({ report, onAnswer }: { report: Report; onAnswer: (text: string) => Promise<void> }) {
+function ExtractionCard({
+  report,
+  onAnswer,
+  onRetry,
+}: {
+  report: Report
+  onAnswer: (text: string) => Promise<void>
+  onRetry: () => Promise<void>
+}) {
   const [answer, setAnswer] = useState('')
+  const [retrying, setRetrying] = useState(false)
   const ex = report.extraction
   if (!ex) return null
   if (ex.status === 'failed')
     return (
       <div className="card" data-testid="extraction">
         <p className="bad">The report was saved, but the AI couldn't read it: {ex.error}</p>
+        <button
+          type="button"
+          disabled={retrying}
+          onClick={async () => {
+            setRetrying(true)
+            try {
+              await onRetry()
+            } finally {
+              setRetrying(false)
+            }
+          }}
+        >
+          {retrying ? 'Reading the report…' : 'Try again'}
+        </button>
       </div>
     )
   return (
@@ -119,6 +142,16 @@ export default function ReportPanel({ projectId }: { projectId: number | null })
     }
   }
 
+  async function retry(reportId: number) {
+    setError(null)
+    try {
+      await postJson<Report>(`/api/reports/${reportId}/extract`, {})
+    } catch (err) {
+      setError(err instanceof Error ? err.message : String(err))
+    }
+    load()
+  }
+
   async function submit(e: FormEvent) {
     e.preventDefault()
     if (!text.trim()) return
@@ -166,7 +199,11 @@ export default function ReportPanel({ projectId }: { projectId: number | null })
             <b>{r.reporter_name}</b> <span className="note">{formatDate(r.created_at)}</span>
             <br />“{r.text}”
           </p>
-          <ExtractionCard report={r} onAnswer={(answer) => send({ text: answer, parent_report_id: r.id })} />
+          <ExtractionCard
+            report={r}
+            onAnswer={(answer) => send({ text: answer, parent_report_id: r.id })}
+            onRetry={() => retry(r.id)}
+          />
         </div>
       ))}
     </section>
