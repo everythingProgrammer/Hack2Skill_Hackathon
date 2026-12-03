@@ -79,3 +79,41 @@ Notes
 - Columns came back high (BA-P1-110, Part 1) instead of the expected low: Gemini carried "Part 1" over from the piles phrase.
 - The answer (report 14) is read together with report 13, so Gemini read all three items again: slab and piles
   (already approved / rejected on report 13) are back in the queue as new items 18 and 19, next to columns -> BA-P4-160.
+
+
+=== Fix: answers no longer repeat decided items (re-run after the fix) ===
+
+[F1] POST /api/reports  (X-SiteSync-Role: supervisor X-SiteSync-User: Ravi Kumar)
+  body: {"project_id": 1, "reporter_name": "Ravi Kumar", "text": "Part 2 ground floor pe columns ka kaam 50 percent, aur slab bhi 30 percent ho gaya"}
+  -> HTTP 200 in 8.5s
+  report id 15
+
+[F2] GET /api/review/queue?project_id=1
+  -> HTTP 200 in 0.0s
+  item 21: 'columns work' @ 'Part 2, Ground Floor' 50.0% -> band high, top BA-P2-140 Columns (Building A › Part 2 › Ground Floor)
+  item 22: 'slab work' @ 'Part 2, Ground Floor' 30.0% -> band low, top BA-P2-150 Hollow Core Slab (Building A › Part 2 › Ground Floor)
+
+[F3] POST /api/review/items/21/decision  (X-SiteSync-Role: planner X-SiteSync-User: Anita Sharma)
+  body: {"decision": "approve", "activity_id": 32}
+  -> HTTP 200 in 0.0s
+  approve columns -> 200
+
+[F4] POST /api/review/items/22/decision  (X-SiteSync-Role: planner X-SiteSync-User: Anita Sharma)
+  body: {"decision": "clarify", "note": "Which part and floor is the slab on?"}
+  -> HTTP 200 in 0.0s
+  send back slab -> 200
+
+[F5] POST /api/reports  (X-SiteSync-Role: supervisor X-SiteSync-User: Ravi Kumar)
+  body: {"project_id": 1, "reporter_name": "Ravi Kumar", "text": "Part 3 first floor", "parent_report_id": 15}
+  -> HTTP 200 in 4.0s
+  answer report id 16, parent 15, items read by Gemini: 1
+
+[F6] GET /api/review/queue?project_id=1
+  -> HTTP 200 in 0.0s
+  queue entries from answer report 16: 1
+  item 23: 'slab work' @ 'Part 3, First Floor' 30.0% -> band high, top BA-P3-140 Slab Works (Building A › Part 3 › First Floor)
+  entries from report 15 still in queue: 0
+
+[F7] GET /api/review/questions?project_id=1&reporter_name=Ravi%20Kumar
+  -> HTTP 200 in 0.0s
+  open questions: 0

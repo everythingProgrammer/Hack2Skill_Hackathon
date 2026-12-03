@@ -33,7 +33,7 @@ Things to know from this run:
 - The task expected columns to land in the low band. Gemini carried "Part 1" over from the piles phrase, so it came back high.
   The planner can still send it back, as done here.
 - An answer is read together with the earlier report, so Gemini read all three items again. Slab and piles, which were
-  already decided on report 13, are back in the queue as new items on report 14.
+  already decided on report 13, are back in the queue as new items on report 14. Fixed, see the last section.
 - Report 12 is an earlier try of this same run. My script stopped after approving its slab item (it searched for "pile",
   and Gemini wrote "piling work"). Its other two items are still in the queue.
 
@@ -61,3 +61,19 @@ Screenshots:
 - `app-run.txt`, `app-run.json`: the real app run, every request and response
 - `phase5-planner.png`, `phase5-supervisor.png`: screenshots from Chrome headless
 - `browser-flow.js`, `browser-flow-cloud.txt`: the cloud browser click-through and its result
+
+## Fix: answers no longer repeat decided items
+
+When the supervisor answers a planner's question, Gemini now reads only the item that was sent back
+(its phrase, how it was read, the question and the answer), not the whole earlier report.
+So items the planner already approved or rejected don't come back.
+
+Checked again on the Mac with real Gemini, 4 Dec 2026 (details at the end of [app-run.txt](app-run.txt)).
+Backend tests: 33 passed.
+
+1. Ravi Kumar sent "Part 2 ground floor pe columns ka kaam 50 percent, aur slab bhi 30 percent ho gaya" (report 15).
+   The queue showed columns at high, BA-P2-140 Columns (Part 2, Ground Floor), and slab at low, BA-P2-150 Hollow Core Slab.
+2. Anita Sharma approved columns (BA-P2-140) and sent slab back: "Which part and floor is the slab on?"
+3. Ravi Kumar answered "Part 3 first floor" (report 16, linked to 15).
+4. Gemini read **only one item** from the answer: slab, Part 3 First Floor, 30%, high, **BA-P3-140 Slab Works**.
+   No new columns item. Nothing from report 15 is left in the queue, and no question is left open.

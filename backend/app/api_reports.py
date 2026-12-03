@@ -49,7 +49,17 @@ def _text_for_ai(db: Session, report: Report) -> str:
         .order_by(PlannerDecision.id.desc())
     )
     if asked is not None:
-        question = asked.note
+        # The planner sent back one item. Show the AI only that item, so items the
+        # planner already approved or rejected don't come back as new ones.
+        item = asked.item
+        return (
+            f"Earlier report (only this part was unclear): {item.source_phrase}\n"
+            f"It was read as: activity={item.activity or 'not said'}, location={item.location or 'not said'}, "
+            f"percent={item.percent_complete if item.percent_complete is not None else 'not said'}\n"
+            f"Question asked by the planner: {asked.note}\n"
+            f"Supervisor's answer: {report.text}\n"
+            "Combine the unclear part and the answer into one complete reading. Report only this one piece of work."
+        )
     return (
         f"Earlier report: {parent.text if parent else ''}\n"
         f"Question asked: {question or '(none)'}\n"

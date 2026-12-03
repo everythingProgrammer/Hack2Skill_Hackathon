@@ -159,8 +159,12 @@ def test_approve_needs_an_activity_and_a_percent(ctx):
 
 def test_low_band_goes_back_to_supervisor_and_the_answer_is_matched_again(ctx):
     client, project_id = ctx
-    first, _ = report(client, project_id, "columns ka kaam 40 percent", [item(None, "columns", 40)])
-    entry = next(q for q in queue(client, project_id) if q["report"]["id"] == first["id"])
+    columns = ExtractedItem(location=None, activity="columns", percent_complete=40, source_phrase="columns ka kaam 40 percent")
+    slab = ExtractedItem(location="Part 3, First Floor", activity="slab", percent_complete=60, source_phrase="Part 3 slab 60 percent")
+    first, _ = report(client, project_id, "Part 3 slab 60 percent, columns ka kaam 40 percent", [slab, columns])
+    entry = next(
+        q for q in queue(client, project_id) if q["report"]["id"] == first["id"] and q["item"]["activity"] == "columns"
+    )
     assert entry["match"]["band"] == "low"
     url = f"/api/review/items/{entry['item_id']}/decision"
     assert client.post(url, json={"decision": "clarify"}, headers=PLANNER).status_code == 400  # needs a question
@@ -169,13 +173,14 @@ def test_low_band_goes_back_to_supervisor_and_the_answer_is_matched_again(ctx):
 
     asked = client.get(f"/api/review/questions?project_id={project_id}&reporter_name=Ravi Kumar").json()
     assert [q["question"] for q in asked] == [question]
-    assert asked[0]["report"]["text"] == "columns ka kaam 40 percent"
+    assert asked[0]["report"]["text"] == "Part 3 slab 60 percent, columns ka kaam 40 percent"
 
     answer, fake = report(
         client, project_id, "Part 4 first floor", [item("Part 4, First Floor", "columns", 40)], parent=first["id"]
     )
     assert question in fake.seen[0]  # the AI reads the planner's question with the answer
     assert "columns ka kaam 40 percent" in fake.seen[0]
+    assert "Part 3 slab 60 percent" not in fake.seen[0]  # only the unclear item goes back to the AI
     assert client.get(f"/api/review/questions?project_id={project_id}").json() == []
     q = queue(client, project_id)
     assert all(x["report"]["id"] != first["id"] for x in q)
@@ -184,7 +189,7 @@ def test_low_band_goes_back_to_supervisor_and_the_answer_is_matched_again(ctx):
     assert new["match"]["candidates"][0]["activity"]["activity_id"] == "BA-P4-160"
     # The original report is untouched.
     texts = {r["id"]: r["text"] for r in client.get("/api/reports?limit=100").json()}
-    assert texts[first["id"]] == "columns ka kaam 40 percent"
+    assert texts[first["id"]] == "Part 3 slab 60 percent, columns ka kaam 40 percent"
 
 
 def test_audit_trail_lists_every_decision_and_cannot_be_edited(ctx):
