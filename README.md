@@ -1,39 +1,80 @@
 # SiteSync AI
 
-Voice-first progress reporting for construction sites (team GroundTruth, Hackathon Track 2).
-The build plan is in [docs/plan.html](docs/plan.html).
+Voice-first progress reporting for construction sites. Team GroundTruth, Hackathon Track 2
+(Voice-Driven Agentic Workflow Automation).
 
-## Folders
+A site supervisor says or types what got done, in English, Hindi or Hinglish
+("Part 1 mein piles ka kaam 50 percent... nahi nahi, 60 percent ho gaya"). SiteSync writes it
+down, pulls out location, activity, percent and dates, finds the matching Primavera P6
+activities with a confidence band, and puts every proposed update in front of the planner.
+Only approved updates change the schedule, and the updated schedule goes back out as files
+P6 and Microsoft Project can import. Everything is kept in an audit trail.
 
-- `backend/`: Python FastAPI app (SQLite through SQLAlchemy)
-- `frontend/`: React + TypeScript app (Vite)
-- `data/`: the SQLite database file is created here (git-ignored)
-- `docs/`: plan and notes
-- `*.xer`: sample Primavera P6 schedules used as test data
+![Architecture](docs/architecture.svg)
 
-## Run it locally
+- **Demo:** [docs/demo-script.md](docs/demo-script.md) (story, exact phrases, fallbacks)
+- **Build plan:** [docs/plan.html](docs/plan.html)
+- **Test evidence for every phase:** [docs/test-evidence/](docs/test-evidence/README.md)
 
-You need Python 3.12 (newer FastAPI doesn't install on the macOS system Python 3.9), Node 20+, and Java 11 or newer.
+## What it does
 
-Java is needed because we read Primavera `.xer` files with the MPXJ Python
-package, which runs the MPXJ Java library inside Python (no separate service).
-Check with `java -version`. On a Mac without Java: `brew install openjdk@21`,
-then follow brew's note to link it, or set `JAVA_HOME` to its path.
+| Step | How |
+|---|---|
+| Schedule in | Primavera `.xer` export read with the MPXJ Python package (WBS, activities, relationships, progress). Charset is detected, so Arabic names in windows-1256 work too. |
+| Report | Push-to-talk in the browser, or typing. Voice clips are transcribed by Gemini, which also judges whether the audio was clear; the supervisor checks and fixes the text before sending. The recording is kept. |
+| Extract | Gemini with a fixed JSON schema: location, activity, percent, expected finish, language, self-corrections, and a follow-up question if something is missing. |
+| Match | RapidFuzz on the activity name, location keys (part, floor, pier, chainage) and Gemini embeddings. Top 3 candidates in High (≥75), Medium (50–74) or Low (<50). Scores rank candidates; they are not probabilities. |
+| Review | Every item goes to the planner, whatever its band: approve (and edit), reject, or ask the supervisor. Low-band items usually go back with a question; the answer is read and matched again. |
+| Apply | The planner applies approved decisions: percent, status, actual start and finish, finish date. Each change keeps the values before and after, who applied it and when. |
+| Export | MSPDI `.xml` (Microsoft Project, also imports into P6) and `.xer`, written by MPXJ starting from the original file, so only approved activities change. |
 
-1. Settings: copy `.env.example` to `.env` and put your Gemini API key after `GEMINI_API_KEY=`.
-   Without a key the app still runs and saves reports, but can't read them.
+**Audit trail.** Reports are never edited (corrections and answers are new linked reports).
+Each decision stores the original activity values, what was proposed, what was approved, the
+planner and the time. Decisions and applied updates are append-only: the database refuses to
+change them.
 
-2. Backend, in one terminal:
+## Honest limits
+
+- **No live P6 connection.** Schedules travel as XER/MSPDI files. All reading goes through the
+  `ScheduleSource` adapter (`backend/app/schedule/source.py`) and writing through
+  `backend/app/schedule/mpxj_writer.py`, so a P6 EPPM REST adapter can replace them without
+  touching the rest of the app.
+- **Voice is record-then-transcribe**, not live streaming with Gemini Live.
+- **Demo users** (supervisor Ravi Kumar, planner Anita Sharma) instead of real logins.
+- Voice tests use a synthetic Indian English voice and synthetic site noise.
+
+## Run it
+
+You need Python 3.12 (newer FastAPI doesn't install on the macOS system Python 3.9),
+Node 20+, and Java 11 or newer (MPXJ runs its Java library inside Python; no separate service).
+On a Mac without Java: `brew install openjdk@21`, then follow brew's note to link it or set `JAVA_HOME`.
+
+1. **Gemini access.** Copy `.env.example` to `.env`. Either use Vertex AI on a Google Cloud
+   project (billed to its billing account and credits):
+
+   ```bash
+   gcloud auth application-default login
+   ```
+   ```
+   GOOGLE_GENAI_USE_VERTEXAI=true
+   GOOGLE_CLOUD_PROJECT=your-project-id
+   GOOGLE_CLOUD_LOCATION=global
+   GEMINI_MODEL=gemini-3.8-flash
+   ```
+   or put an AI Studio key in `GEMINI_API_KEY`. Never commit `.env`. Change the model with
+   `GEMINI_MODEL` (`gemini-2.5-flash` is no longer served on new projects). Without Gemini
+   access the app still runs and saves reports, but can't read them.
+
+2. **Backend**, in one terminal:
 
    ```bash
    cd backend
    python3.12 -m venv .venv
-   source .venv/bin/activate
-   pip install -r requirements.txt
-   uvicorn app.main:app --reload
+   .venv/bin/pip install -r requirements.txt
+   .venv/bin/uvicorn app.main:app --reload
    ```
 
-3. Frontend, in a second terminal:
+3. **Frontend**, in a second terminal:
 
    ```bash
    cd frontend
@@ -41,43 +82,47 @@ then follow brew's note to link it, or set `JAVA_HOME` to its path.
    npm run dev
    ```
 
-4. Open http://localhost:5173. It should say **Backend OK (database: ok, Java for MPXJ: ok)**.
-   Choose one of the sample `.xer` files and press Import.
+4. Open http://localhost:5173. The top line should say **Backend OK** with Java and Gemini.
+   Import one of the sample `.xer` files (or run the demo reset below).
+   Roles: pick Ravi Kumar (supervisor) or Anita Sharma (planner) at the top of the page;
+   add `?as=planner` or `?as=supervisor` to the address to open in that role.
 
-Roles: pick Ravi Kumar (supervisor) or Anita Sharma (planner) at the top of the page; add ?as=planner to the address to open as planner.
+### Demo reset and rehearsal
 
-## Schedules: file-based today
-
-We don't have a live Primavera P6 connection. Schedules come from `.xer` files
-exported from P6 and are read with MPXJ. All reading goes through the
-`ScheduleSource` adapter in `backend/app/schedule/source.py`, so a live P6 API
-source can be added later without touching the rest of the app.
+```bash
+cd backend
+.venv/bin/python -m scripts.demo_reset       # backend stopped: backs up the database, loads the Terminal Building schedule
+.venv/bin/python -m scripts.demo_rehearsal   # backend running: plays the whole demo story through the API with real Gemini
+```
 
 ## Tests
 
 ```bash
-cd backend && source .venv/bin/activate && pytest
+cd backend && .venv/bin/python -m pytest
 ```
 
-The import test checks what MPXJ reads against expected results in
-`backend/tests/fixtures/`. Those were built from the raw XER tables by a small
-reader that doesn't use MPXJ (`backend/tests/tools/`), since there's no P6 to
-compare against. Rebuild them with `python -m tests.tools.make_expected`.
+Unit and API tests use fake AI, so they need no Gemini access. They cover XER parsing
+against expected results built without MPXJ (`tests/fixtures/`, rebuilt with
+`python -m tests.tools.make_expected`), the
+schedule viewer, report extraction flow, matching, planner review and roles, apply, export
+and re-import of both MSPDI and XER, and the voice flow.
 
-### Report extraction check (real Gemini, Phase 3)
+Evaluations with real Gemini (from `backend/`):
 
-Runs 10 test reports (English, Hindi, Hinglish, self-corrections, missing details)
-through Gemini and scores them against expected answers in `backend/tests/eval/report_cases.json`.
-Needs the key in `.env`; uses about 10 small Gemini calls.
+| Command | Checks | Result |
+|---|---|---|
+| `python -m tests.eval.run_extraction_eval` | 10 English/Hindi/Hinglish reports, corrections, missing details | 8/10 correct (pass mark 8) |
+| `python -m tests.eval.run_match_eval [--embeddings]` | 22 reports: right activity first, vague ones Low | 22/22 |
+| `python -m tests.eval.run_voice_eval` (macOS) | 8 spoken reports with site noise vs typed | 8/8 clean, 7/8 at site noise |
 
-```bash
-cd backend && source .venv/bin/activate && python -m tests.eval.run_extraction_eval
-```
+Results and screenshots for every phase are in [docs/test-evidence/](docs/test-evidence/README.md).
 
-Results are written to `docs/test-evidence/phase-3/extraction-eval.txt`.
+## Folders
 
-Phase 4 match test: from backend/, `python -m tests.eval.run_match_eval` (add `--embeddings` to include Gemini embeddings)
-
-Vertex AI can be used instead of a key: set `GOOGLE_GENAI_USE_VERTEXAI`, `GOOGLE_CLOUD_PROJECT` and
-`GOOGLE_CLOUD_LOCATION` (see `.env.example`) and run `gcloud auth application-default login` once.
-The default model is `gemini-3.8-flash` (`gemini-2.5-flash` is no longer served on new projects); change it with `GEMINI_MODEL`.
+- `backend/app/`: FastAPI app. `schedule/` (XER read, apply, export), `reports/` (extraction),
+  `matching/`, `voice/`, `api_*.py` (endpoints), `models.py` (tables)
+- `backend/tests/`: tests, fixtures and real-Gemini evals; `backend/scripts/`: demo reset and rehearsal
+- `frontend/src/`: React app (`components/ReportPanel`, `ReviewQueue`, `VoiceRecorder`, schedule viewer)
+- `data/`: SQLite database, kept original XER files and voice recordings (git-ignored)
+- `docs/`: plan, demo script, architecture diagram, test evidence
+- `*.xer`: sample Primavera P6 schedules used as test data

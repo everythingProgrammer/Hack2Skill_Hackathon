@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" font-family="Inter, -apple-system, Segoe UI, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2e6f8e"/>
+    </marker>
+    <style>
+      .box{fill:#fff;stroke:#2e6f8e;stroke-width:2;rx:8}
+      .ai{fill:#eef6fa}
+      .gate{fill:#fdeceb;stroke:#c0392b}
+      .ext{fill:#f4f4f2;stroke:#7a8790}
+      .t{font-size:16px;font-weight:700;fill:#121212}
+      .s{font-size:12.5px;fill:#54606a}
+      .h{font-size:13px;font-weight:700;fill:#2e6f8e;letter-spacing:.06em}
+      .l{stroke:#2e6f8e;stroke-width:2;fill:none;marker-end:url(#a)}
+      .d{stroke:#7a8790;stroke-width:1.5;fill:none;stroke-dasharray:5 4;marker-end:url(#a)}
+    </style>
+  </defs>
+  <rect width="1200" height="640" fill="#ffffff"/>
+  <text x="40" y="42" font-size="24" font-weight="700" fill="#121212">SiteSync AI: how a site report becomes a schedule update</text>
+  <text x="40" y="66" class="s">Every update passes the planner before it touches the schedule. Original reports and recordings are never changed.</text>
+
+  <!-- Row 1: the report pipeline -->
+  <text x="40" y="108" class="h">SITE SUPERVISOR (browser or phone)</text>
+  <rect class="box ext" x="40" y="120" width="190" height="96"/>
+  <text x="56" y="150" class="t">Hold to talk</text>
+  <text x="56" y="172" class="s">or type, in English,</text>
+  <text x="56" y="190" class="s">Hindi or Hinglish</text>
+
+  <rect class="box ai" x="270" y="120" width="200" height="96"/>
+  <text x="286" y="150" class="t">Transcribe</text>
+  <text x="286" y="172" class="s">Gemini (Vertex AI) hears</text>
+  <text x="286" y="190" class="s">the clip, flags noise.</text>
+  <text x="286" y="206" class="s">Supervisor checks the text.</text>
+
+  <rect class="box ai" x="510" y="120" width="200" height="96"/>
+  <text x="526" y="150" class="t">Extract</text>
+  <text x="526" y="172" class="s">Gemini, fixed JSON schema:</text>
+  <text x="526" y="190" class="s">location, activity, %, date,</text>
+  <text x="526" y="206" class="s">self-corrections, follow-ups</text>
+
+  <rect class="box ai" x="750" y="120" width="200" height="96"/>
+  <text x="766" y="150" class="t">Match</text>
+  <text x="766" y="172" class="s">RapidFuzz name + location</text>
+  <text x="766" y="190" class="s">keys + embeddings; top 3</text>
+  <text x="766" y="206" class="s">in High / Medium / Low</text>
+
+  <rect class="box gate" x="990" y="120" width="170" height="96"/>
+  <text x="1006" y="150" class="t">Planner review</text>
+  <text x="1006" y="172" class="s">approve, edit, reject,</text>
+  <text x="1006" y="190" class="s">or ask the supervisor</text>
+  <text x="1006" y="206" class="s">(mandatory, every item)</text>
+
+  <path class="l" d="M230 168 H266"/>
+  <path class="l" d="M470 168 H506"/>
+  <path class="l" d="M710 168 H746"/>
+  <path class="l" d="M950 168 H986"/>
+  <path class="d" d="M1075 120 V90 H18 V168 H36"/>
+  <text x="520" y="84" class="s">Low confidence: question goes back to the supervisor; the answer is read and matched again</text>
+
+  <!-- Row 2: schedule side -->
+  <text x="40" y="300" class="h">SCHEDULE (file-based today)</text>
+  <rect class="box ext" x="40" y="312" width="190" height="96"/>
+  <text x="56" y="342" class="t">Primavera P6</text>
+  <text x="56" y="364" class="s">.xer export</text>
+  <text x="56" y="382" class="s">(later: P6 REST API)</text>
+
+  <rect class="box" x="270" y="312" width="200" height="96"/>
+  <text x="286" y="342" class="t">ScheduleSource</text>
+  <text x="286" y="364" class="s">adapter. Today: MPXJ reads</text>
+  <text x="286" y="382" class="s">XER (charset detected).</text>
+  <text x="286" y="398" class="s">Swap in a live P6 source.</text>
+
+  <rect class="box" x="510" y="312" width="200" height="96"/>
+  <text x="526" y="342" class="t">SQLite</text>
+  <text x="526" y="364" class="s">projects, WBS, activities,</text>
+  <text x="526" y="382" class="s">links, reports, recordings,</text>
+  <text x="526" y="398" class="s">matches, decisions, updates</text>
+
+  <rect class="box" x="750" y="312" width="200" height="96"/>
+  <text x="766" y="342" class="t">Apply + audit</text>
+  <text x="766" y="364" class="s">%, status, actual dates;</text>
+  <text x="766" y="382" class="s">before/after, who, when.</text>
+  <text x="766" y="398" class="s">Append-only records.</text>
+
+  <rect class="box" x="990" y="312" width="170" height="96"/>
+  <text x="1006" y="342" class="t">Export</text>
+  <text x="1006" y="364" class="s">MPXJ writes MSPDI .xml</text>
+  <text x="1006" y="382" class="s">and XER from the</text>
+  <text x="1006" y="398" class="s">original file</text>
+
+  <path class="l" d="M230 360 H266"/>
+  <path class="l" d="M470 360 H506"/>
+  <path class="l" d="M1075 216 V262 H850 V308"/>
+  <text x="868" y="256" class="s">approved only</text>
+  <path class="l" d="M950 360 H986"/>
+  <path class="d" d="M610 312 V230 H850 V220"/>
+  <text x="622" y="250" class="s">activities to match against</text>
+
+  <rect class="box ext" x="990" y="450" width="170" height="70"/>
+  <text x="1006" y="478" class="t">P6 / MS Project</text>
+  <text x="1006" y="500" class="s">import the updated file</text>
+  <path class="l" d="M1075 408 V446"/>
+
+  <!-- Stack -->
+  <text x="40" y="472" class="h">BUILT WITH</text>
+  <text x="40" y="496" class="s">Backend: Python, FastAPI, SQLAlchemy, SQLite, MPXJ (Java, through JPype), RapidFuzz, Google Gen AI SDK on Vertex AI.</text>
+  <text x="40" y="516" class="s">Frontend: React + TypeScript (Vite). Browser MediaRecorder for push-to-talk.</text>
+  <text x="40" y="536" class="s">AI: Gemini for transcription and extraction (JSON schema, temperature 0), text-embedding-005 for meaning similarity.</text>
+  <text x="40" y="576" class="h">GUARANTEES</text>
+  <text x="40" y="600" class="s">No schedule change without a planner decision · scores rank candidates, they are not probabilities · every Gemini call times out (90 s) and retries ·</text>
+  <text x="40" y="618" class="s">exports are re-imported in tests to prove only approved activities changed.</text>
+</svg>

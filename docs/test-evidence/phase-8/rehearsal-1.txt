@@ -1,0 +1,60 @@
+SiteSync demo rehearsal, 2026-12-05 00:29:25
+Health: {'status': 'ok', 'app': 'SiteSync AI', 'database': 'ok', 'java': 'ok', 'gemini': 'Vertex AI (sitesync-ai-xahekr)'}
+
+1. Schedule imported from P6
+  [PASS] FLOW Terminal Building schedule is loaded
+  [PASS] FLOW it is the project the app opens on (newest)
+  [PASS] FLOW 66 activities (66)
+
+2. Supervisor types a Hinglish report with a self-correction
+  [PASS] FLOW report saved (200)
+  read as: [('piling work', 'Part 1', 60.0), ('slab work', 'Part 3, First Floor', 20.0)]
+  [ok  ] AI   piles -> BA-P1-30 at 60% (correction used)
+  [ok  ] AI   slab -> BA-P3-140 at 20%
+  [ok  ] AI   the 50 -> 60 correction is recorded
+
+3. Supervisor sends a voice report recorded with site noise
+  [PASS] FLOW clip transcribed (200)
+  heard [noisy]: Part 2 ground floor columns are 70% done and Part 2 ground floor hollow core slab has started, about 10%.
+  [PASS] FLOW transcript usable (no re-record asked)
+  [PASS] FLOW sent as a voice report
+  [ok  ] AI   columns -> BA-P2-140 at 70%
+  [ok  ] AI   hollow core slab -> BA-P2-150 at 10%
+
+4. A vague report goes back to the supervisor
+  [ok  ] AI   lands in the low band (low)
+  [PASS] FLOW a supervisor can't apply
+  [PASS] FLOW decision clarify on item 5 (200)
+  [PASS] FLOW the supervisor sees the planner's question
+  [ok  ] AI   the answer matches BA-P4-160 high ([('BA-P4-160', 'high')])
+
+5. Planner reviews everything
+  queue: [(1, 'piling work', 'high'), (1, 'slab work', 'high'), (2, 'columns', 'high'), (2, 'hollow core slab', 'high'), (4, 'column work', 'high')]
+  [PASS] FLOW decision approve on item 1 (200)
+  [PASS] FLOW decision approve on item 2 (200)
+  [PASS] FLOW decision approve on item 3 (200)
+  [PASS] FLOW decision reject on item 4 (200)
+  [PASS] FLOW decision approve on item 6 (200)
+  [PASS] FLOW queue is empty
+
+6. Apply to the schedule, then export
+  [PASS] FLOW applied
+  BA-P1-30: 0.0% NOT_STARTED -> 60.0% IN_PROGRESS
+  BA-P3-140: 0.0% NOT_STARTED -> 25.0% IN_PROGRESS
+  BA-P2-140: 0.0% NOT_STARTED -> 70.0% IN_PROGRESS
+  BA-P4-160: 0.0% NOT_STARTED -> 40.0% IN_PROGRESS
+  [PASS] FLOW BA-P1-30 shows 60.0% in the schedule
+  [PASS] FLOW BA-P3-140 shows 25% in the schedule
+  [PASS] FLOW BA-P2-140 shows 70.0% in the schedule
+  [PASS] FLOW BA-P4-160 shows 40.0% in the schedule
+  [PASS] FLOW the other 62 activities are unchanged
+  [PASS] FLOW audit trail: 6 decisions, every approval applied, original texts kept
+  [PASS] FLOW export .xer downloads (64210 bytes)
+  [PASS] FLOW export .xml downloads (431286 bytes)
+  [PASS] FLOW BA-P1-30 = 60.0% in both exported files
+  [PASS] FLOW BA-P3-140 = 25% in both exported files
+  [PASS] FLOW BA-P2-140 = 70.0% in both exported files
+  [PASS] FLOW BA-P4-160 = 40.0% in both exported files
+
+Done in 49s. FLOW failures: 0. AI warnings: 0.
+RESULT: PASS

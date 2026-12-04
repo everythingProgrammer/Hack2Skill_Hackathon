@@ -13,6 +13,7 @@ One folder per phase. Each holds that phase's "done when" test from the
 | [Phase 5](phase-5/) | A supervisor's report appears in the planner's queue; approving changes nothing yet, rejecting leaves the schedule as it was | Passed (Mac, real Gemini; cloud click-through) |
 | [Phase 6](phase-6/) | Approved updates apply to the schedule with before/after kept; MSPDI and XER exports read back with the new values and everything else unchanged | Passed (Mac, real Gemini); re-import check 3 updated + 63 unchanged activities |
 | [Phase 7](phase-7/) | A Hinglish voice report with site noise gives the same result as typing it, at least 7 of 8 cases | Passed (Mac, real Gemini, TTS voice + synthetic noise): 7/8 at site noise, 8/8 clean; the one miss was flagged noisy |
+| [Phase 8](phase-8/) | The full demo runs twice in a row from a clean reset without touching code | Passed (Mac, real Gemini): 2 of 2 rehearsals, 0 FLOW failures, 0 AI warnings |
 
 Where the tests ran:
 
