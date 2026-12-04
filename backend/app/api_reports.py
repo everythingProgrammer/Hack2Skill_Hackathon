@@ -12,7 +12,7 @@ from .api_schedule import WbsTree
 from .db import get_db
 from .matching.embeddings import GeminiEmbedder, get_embedder
 from .matching.service import match_extraction
-from .models import ExtractedItem, ItemMatch, PlannerDecision, Project, Report, ReportExtraction, WbsNode
+from .models import ExtractedItem, ItemMatch, PlannerDecision, Project, Report, ReportExtraction, VoiceClip, WbsNode
 from .reports.extractor import ExtractionError, Extractor, get_extractor
 
 router = APIRouter(prefix="/api/reports", tags=["reports"])
@@ -24,6 +24,7 @@ class NewReport(BaseModel):
     project_id: Optional[int] = None
     parent_report_id: Optional[int] = None  # set when answering a follow-up question
     report_date: Optional[date] = None  # defaults to today
+    voice_clip_id: Optional[int] = None  # set when the text came from a voice recording (Phase 7)
 
 
 def _parse_date(value: Optional[str]) -> Optional[date]:
@@ -150,6 +151,19 @@ def _decision_brief(db: Session, item_id: int) -> Optional[dict]:
     }
 
 
+def _voice_out(report: Report) -> Optional[dict]:
+    """For a voice report: what the AI heard, and whether the supervisor changed it before sending."""
+    clip = report.voice_clip
+    if clip is None:
+        return None
+    return {
+        "clip_id": clip.id,
+        "transcript": clip.transcript,
+        "audio_quality": clip.audio_quality,
+        "edited": (clip.transcript or "").strip() != report.text.strip(),
+    }
+
+
 def _out(report: Report, db: Session, trees: Optional[dict[int, WbsTree]] = None) -> dict:
     trees = {} if trees is None else trees
     latest = report.extractions[-1] if report.extractions else None
@@ -160,6 +174,7 @@ def _out(report: Report, db: Session, trees: Optional[dict[int, WbsTree]] = None
         "reporter_name": report.reporter_name,
         "source": report.source,
         "text": report.text,
+        "voice": _voice_out(report),
         "report_date": report.report_date.isoformat(),
         "created_at": report.created_at.isoformat(),
         "extraction": None
@@ -200,6 +215,13 @@ def create_report(
         raise HTTPException(404, "Project not found")
     if body.parent_report_id is not None and db.get(Report, body.parent_report_id) is None:
         raise HTTPException(404, "Earlier report not found")
+    clip = None
+    if body.voice_clip_id is not None:
+        clip = db.get(VoiceClip, body.voice_clip_id)
+        if clip is None:
+            raise HTTPException(404, "Voice recording not found")
+        if clip.report_id is not None:
+            raise HTTPException(409, "This recording was already sent as a report.")
 
     # Save the original report first, so it is kept even if extraction fails.
     report = Report(
@@ -208,8 +230,12 @@ def create_report(
         reporter_name=body.reporter_name.strip() or "Site supervisor",
         text=body.text,
         report_date=body.report_date or date.today(),
+        source="voice" if clip else "text",
     )
     db.add(report)
+    db.flush()
+    if clip is not None:
+        clip.report_id = report.id  # links the recording and the AI's transcript to what was sent
     db.commit()
 
     extraction = _run_extraction(db, report, extractor)

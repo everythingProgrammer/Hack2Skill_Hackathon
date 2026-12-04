@@ -13,7 +13,7 @@ from pydantic import BaseModel, Field
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from .api_reports import _match_out
+from .api_reports import _match_out, _voice_out
 from .api_schedule import WbsTree
 from .db import get_db
 from .models import Activity, ExtractedItem, PlannerDecision, Report, ScheduleUpdate, WbsNode
@@ -52,6 +52,8 @@ def _report_out(r: Report) -> dict:
         "id": r.id,
         "parent_report_id": r.parent_report_id,
         "reporter_name": r.reporter_name,
+        "source": r.source,
+        "voice": _voice_out(r),
         "text": r.text,
         "report_date": r.report_date.isoformat(),
         "created_at": r.created_at.isoformat(),

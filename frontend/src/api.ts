@@ -95,12 +95,27 @@ export type Extraction = {
   items: ExtractedItem[]
 }
 
+export type VoiceInfo = { clip_id: number; transcript: string | null; audio_quality: string | null; edited: boolean }
+
+export type VoiceClip = {
+  clip_id: number
+  status: 'ok' | 'failed'
+  error: string | null
+  transcript: string | null
+  language: string | null
+  audio_quality: 'clear' | 'noisy' | 'unusable' | null
+  issue: string | null
+  rerecord: boolean
+  model: string
+}
+
 export type Report = {
   id: number
   project_id: number | null
   parent_report_id: number | null
   reporter_name: string
   source: string
+  voice: VoiceInfo | null
   text: string
   report_date: string
   created_at: string
@@ -122,6 +137,8 @@ export type ReportRef = {
   id: number
   parent_report_id: number | null
   reporter_name: string
+  source: string
+  voice: VoiceInfo | null
   text: string
   report_date: string
   created_at: string

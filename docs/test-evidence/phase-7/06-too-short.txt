@@ -1,0 +1,2 @@
+{"detail":"Recording is too short. Hold the button while you speak."}
+HTTP 400

@@ -422,3 +422,64 @@ a.button {
 a.button:hover {
   background: #eef3f6;
 }
+/* Phase 7: voice */
+.voice {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+button.talk {
+  padding: 12px 20px;
+  font-size: 16px;
+  font-weight: 600;
+  border: 2px solid var(--accent);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--accent);
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+}
+button.talk.recording {
+  background: #b3261e;
+  border-color: #b3261e;
+  color: #fff;
+}
+.meter {
+  display: inline-block;
+  width: 120px;
+  height: 8px;
+  background: var(--rule);
+  border-radius: 4px;
+  overflow: hidden;
+}
+.meter span {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+}
+.warn {
+  color: #8a5300;
+  font-weight: 600;
+  margin: 0;
+}
+.voice-note {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  align-items: center;
+  margin: 0 0 8px;
+}
+.voice-note audio {
+  height: 32px;
+  max-width: 100%;
+}
+.voice-note .note {
+  flex-basis: 100%;
+}
+.tag {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent);
+}

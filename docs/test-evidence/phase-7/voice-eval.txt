@@ -1,0 +1,92 @@
+Phase 7 voice eval: spoken + site noise vs typed
+Run at 2026-12-04T18:36:26+00:00 with model gemini-3.8-flash
+Speech: macOS `say`, voice (reused clips). Noise: generator hum, rumble, hammer blows, grinder.
+Levels: clean (no noise), site noise (5 dB speech-to-noise), very loud (0 dB speech-to-noise)
+Report date: 2026-12-03
+
+--- Case 1: Hinglish, date
+typed:  Part 3 first floor pe slab ka kaam 60 percent ho gaya hai, 20 December tak khatam ho jayega.
+        -> BA-P3-140 (high) 60.0% by 2026-12-20
+     clean: [clear] Part 3 first floor pe slab ka kaam 60 percent ho gaya hai, the 20th of December tak khatam ho jayega.
+            -> BA-P3-140 (high) 60.0% by 2026-12-20   SAME
+site noise: [noisy: background machine noise] Part 3 first floor pe slab ka kaam 30 percent ho gaya hai. The 20th of December tak khatam ho jayega.
+            -> BA-P3-140 (high) 30.0% by 2026-12-20   DIFFERENT, flagged for checking
+ very loud: [noisy: background machine noise] Part B first floor pe slab ka kaam 30 percent ho gaya hai. 20th of December tak khatam ho jayega.
+            -> BA-P3-140 (medium) 30.0% by 2026-12-20   DIFFERENT, flagged for checking
+
+--- Case 2: Hinglish, complete means 100
+typed:  Part 1 mein piles ka kaam poora khatam ho gaya.
+        -> BA-P1-30 (high) 100.0%
+     clean: [clear] Part 1 mein piles ke kaam pura khatam ho gaya.
+            -> BA-P1-30 (high) 100.0%   SAME
+site noise: [noisy: background machine noise] Part 1 mein piles ke kaam pura khatam ho gaya.
+            -> BA-P1-30 (high) 100.0%   SAME
+ very loud: [noisy: background engine noise] Part 1 mein piles ke kaam pura khatam ho gaya.
+            -> BA-P1-30 (high) 100.0%   SAME
+
+--- Case 3: Hinglish, self-correction
+typed:  Part 4 ground floor columns 40 percent... nahi nahi, 45 percent ho gaya hai.
+        -> BA-P4-130 (high) 45.0%
+     clean: [clear] Part 4 ground floor columns 40 percent nahi nahi 45 percent ho gaya hai
+            -> BA-P4-130 (high) 45.0%   SAME
+site noise: [clear] Part 4 ground floor columns 40 percent nahi nahi 45 percent ho gaya hai
+            -> BA-P4-130 (high) 45.0%   SAME
+ very loud: [noisy: background machine noise] Part 4 ground floor columns 40 percent nahi nahi 45 percent ho gaya hai
+            -> BA-P4-130 (high) 45.0%   SAME
+
+--- Case 4: English, two items
+typed:  Part 2 ground floor columns are 70 percent done. And Part 2 ground floor hollow core slab has started, about 10 percent.
+        -> BA-P2-140 (high) 70.0%; BA-P2-150 (high) 10.0%
+     clean: [clear] Part 2 ground floor columns are 70 percent done and Part 2 ground floor hollow core slab has started, about 10 percent.
+            -> BA-P2-140 (high) 70.0%; BA-P2-150 (high) 10.0%   SAME
+site noise: [clear] Part 2 ground floor columns are 70 percent done and Part 2 ground floor hollow core slab has started, about 10 percent.
+            -> BA-P2-140 (high) 70.0%; BA-P2-150 (high) 10.0%   SAME
+ very loud: [noisy: background engine noise] Part 2 ground floor columns are 70 percent done and Part 2 ground floor hollow core slab has started, about 10 percent.
+            -> BA-P2-140 (high) 70.0%; BA-P2-150 (high) 10.0%   SAME
+
+--- Case 5: Hinglish, interruption
+typed:  Haan sir, Part 3 mein... ek minute... haan, Part 3 ground floor columns 80 percent complete, kal tak ho jayega.
+        -> BA-P3-90 (high) 80.0% by 2026-12-04
+     clean: [clear] Haan sir part 3 mein 1 minute haan part 3 ground floor columns 80 percent complete kal tak ho jaayega.
+            -> BA-P3-90 (high) 80.0% by 2026-12-04   SAME
+site noise: [noisy: background vehicle and construction noise] Haan sir, Part 3 mein 1 minute, haan Part 3 ground floor columns 80 percent complete kal tak ho jayega.
+            -> BA-P3-90 (high) 80.0% by 2026-12-04   SAME
+ very loud: [noisy: background rumble] Haan sir part 3 mein 1 minute haan part 3 ground floor columns 80 percent complete kal tak ho jayega.
+            -> BA-P3-90 (high) 80.0% by 2026-12-04   SAME
+
+--- Case 6: Hinglish, basement
+typed:  Part 4 first basement floor slab works 30 percent, agle Monday tak khatam ho jayega.
+        -> BA-P4-110 (high) 30.0% by 2026-12-07
+     clean: [clear] Part 4 first basement floor slab works 30 percent agle Monday tak khatam ho jayega
+            -> BA-P4-110 (high) 30.0% by 2026-12-07   SAME
+site noise: [clear] Part 4 first basement floor slab work 30 percent agle Monday tak khatam ho jaayega
+            -> BA-P4-110 (high) 30.0% by 2026-12-07   SAME
+ very loud: [clear] Part 4 first basement floor slab work 30 percent agle Monday tak khatam ho jayega
+            -> BA-P4-110 (high) 30.0% by 2026-12-07   SAME
+
+--- Case 7: English, backfill
+typed:  Part 3 backfill works are complete.
+        -> BA-P3-60 (high) 100.0%
+     clean: [clear] Part 3 backfill works are complete.
+            -> BA-P3-60 (high) 100.0%   SAME
+site noise: [noisy: background engine noise] Part 3 backfill works are complete
+            -> BA-P3-60 (high) 100.0%   SAME
+ very loud: [noisy: background engine noise] Part 3 backfill work are complete.
+            -> BA-P3-60 (high) 100.0%   SAME
+
+--- Case 8: Hinglish, footings
+typed:  Part 2 foundations mein R C footings ka kaam 25 percent ho gaya hai.
+        -> BA-P2-40 (high) 25.0%
+     clean: [clear] Part 2 foundations mein RC footings ka kaam 25 percent ho gaya hai.
+            -> BA-P2-40 (high) 25.0%   SAME
+site noise: [clear] Part 2 foundations mein RC footings ka kaam 25% ho gaya hai
+            -> BA-P2-40 (high) 25.0%   SAME
+ very loud: [noisy: background hammering noise] Part 2 foundation mein RC footings ka kaam 25 percent ho gaya hai.
+            -> BA-P2-40 (high) 25.0%   SAME
+
+Summary (same result as typing):
+  clean: 8/8
+  site noise: 7/8
+  very loud: 7/8
+  very loud clips that came out different without a warning: 0
+Pass mark: 7/8 at site noise -> PASS

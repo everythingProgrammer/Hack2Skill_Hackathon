@@ -1,0 +1,14 @@
+{
+ "report_date": "2026-12-03",
+ "note": "Each case is spoken by the Mac's text-to-speech voice, then mixed with synthetic site noise (generator hum, hammering, rumble). 'expect' is the right activity for each item, for reference.",
+ "cases": [
+  {"id": 1, "kind": "Hinglish, date", "text": "Part 3 first floor pe slab ka kaam 60 percent ho gaya hai, 20 December tak khatam ho jayega.", "expect": ["BA-P3-140"]},
+  {"id": 2, "kind": "Hinglish, complete means 100", "text": "Part 1 mein piles ka kaam poora khatam ho gaya.", "expect": ["BA-P1-30"]},
+  {"id": 3, "kind": "Hinglish, self-correction", "text": "Part 4 ground floor columns 40 percent... nahi nahi, 45 percent ho gaya hai.", "expect": ["BA-P4-130"]},
+  {"id": 4, "kind": "English, two items", "text": "Part 2 ground floor columns are 70 percent done. And Part 2 ground floor hollow core slab has started, about 10 percent.", "expect": ["BA-P2-140", "BA-P2-150"]},
+  {"id": 5, "kind": "Hinglish, interruption", "text": "Haan sir, Part 3 mein... ek minute... haan, Part 3 ground floor columns 80 percent complete, kal tak ho jayega.", "expect": ["BA-P3-90"]},
+  {"id": 6, "kind": "Hinglish, basement", "text": "Part 4 first basement floor slab works 30 percent, agle Monday tak khatam ho jayega.", "expect": ["BA-P4-110"]},
+  {"id": 7, "kind": "English, backfill", "text": "Part 3 backfill works are complete.", "expect": ["BA-P3-60"]},
+  {"id": 8, "kind": "Hinglish, footings", "text": "Part 2 foundations mein R C footings ka kaam 25 percent ho gaya hai.", "expect": ["BA-P2-40"]}
+ ]
+}

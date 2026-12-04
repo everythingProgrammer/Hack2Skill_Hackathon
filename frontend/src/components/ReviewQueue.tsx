@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { getJson, postJson } from '../api'
+import { VoiceNote } from './VoiceRecorder'
 import type { ActivityRow, DecisionRecord, QueueEntry, ScheduleValues, UpdatesSummary } from '../api'
 
 const BAND_TEXT = { high: 'High: suggested', medium: 'Medium: pick one', low: 'Low: unclear' }
@@ -72,6 +73,7 @@ function QueueCard({ entry, projectId, onDone }: { entry: QueueEntry; projectId:
         <b>{report.reporter_name}</b> <span className="note">report #{report.id}, {fmt(report.created_at)}</span>
         <br />“{report.text}”
       </p>
+      <VoiceNote voice={report.voice} />
       <p className="note">
         AI read: <b>{item.activity ?? 'activity not said'}</b> at <b>{item.location ?? 'location not said'}</b>,{' '}
         {item.percent_complete === null ? '% not said' : `${item.percent_complete}%`}

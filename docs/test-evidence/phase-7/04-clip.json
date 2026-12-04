@@ -1,0 +1,13 @@
+{
+    "clip_id": 1,
+    "status": "ok",
+    "error": null,
+    "transcript": "Part 3 first floor pe slab ka kaam 30 percent ho gaya hai, the 20th of December tak khatam ho jaayega.",
+    "language": "hinglish",
+    "audio_quality": "clear",
+    "issue": null,
+    "rerecord": false,
+    "model": "gemini-3.8-flash",
+    "report_id": 20,
+    "created_at": "2026-12-04T17:11:16.684862"
+}

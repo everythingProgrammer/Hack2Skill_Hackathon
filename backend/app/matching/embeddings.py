@@ -12,6 +12,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from ..config import (
+    gemini_http_options,
     EMBEDDING_MODEL,
     GEMINI_API_KEY,
     GOOGLE_CLOUD_LOCATION,
@@ -45,9 +46,9 @@ class GeminiEmbedder:
         from google import genai
 
         if USE_VERTEX_AI:
-            self.client = genai.Client(vertexai=True, project=GOOGLE_CLOUD_PROJECT, location=GOOGLE_CLOUD_LOCATION)
+            self.client = genai.Client(vertexai=True, project=GOOGLE_CLOUD_PROJECT, location=GOOGLE_CLOUD_LOCATION, http_options=gemini_http_options())
         else:
-            self.client = genai.Client(api_key=GEMINI_API_KEY)
+            self.client = genai.Client(api_key=GEMINI_API_KEY, http_options=gemini_http_options())
         self.model = model
         self.last_error: Optional[str] = None
 

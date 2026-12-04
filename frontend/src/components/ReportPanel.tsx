@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react'
 import type { FormEvent } from 'react'
 import { getJson, postJson } from '../api'
-import type { DecisionBrief, ItemMatch, OpenQuestion, Report } from '../api'
+import type { DecisionBrief, ItemMatch, OpenQuestion, Report, VoiceClip } from '../api'
+import VoiceRecorder, { VoiceNote } from './VoiceRecorder'
 
 const EXAMPLES = [
   'Building A ke ground floor pe columns ka kaam 40 percent ho gaya hai, agle Monday tak khatam ho jayega.',
@@ -227,6 +228,7 @@ export default function ReportPanel({ projectId, userName }: { projectId: number
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [reports, setReports] = useState<Report[]>([])
+  const [clip, setClip] = useState<VoiceClip | null>(null)
 
   function load() {
     const q = projectId ? `?project_id=${projectId}` : ''
@@ -254,7 +256,7 @@ export default function ReportPanel({ projectId, userName }: { projectId: number
     }
   }
 
-  async function send(body: { text: string; parent_report_id?: number }) {
+  async function send(body: { text: string; parent_report_id?: number; voice_clip_id?: number }) {
     setBusy(true)
     setError(null)
     try {
@@ -270,8 +272,15 @@ export default function ReportPanel({ projectId, userName }: { projectId: number
   async function submit(e: FormEvent) {
     e.preventDefault()
     if (!text.trim()) return
-    await send({ text: text.trim() })
+    const voiceClip = clip && !clip.rerecord ? clip.clip_id : undefined
+    await send({ text: text.trim(), voice_clip_id: voiceClip })
     setText('')
+    setClip(null)
+  }
+
+  function heard(c: VoiceClip) {
+    setClip(c)
+    if (!c.rerecord && c.transcript) setText(c.transcript)
   }
 
   return (
@@ -279,13 +288,28 @@ export default function ReportPanel({ projectId, userName }: { projectId: number
       <h2>Progress report</h2>
       <p className="note">
         Type what a supervisor would say, in English, Hindi or Hinglish. The original text is saved as is; the AI
-        only reads it, then finds the schedule activities it most likely means. Voice comes in a later phase.
+        only reads it, then finds the schedule activities it most likely means. You can also speak: hold the
+        microphone button, then check what the AI heard and fix it before sending.
       </p>
       <form onSubmit={submit} className="report-form">
         <label>
           Reported by
           <input id="reporter-name" value={name} onChange={(e) => setName(e.target.value)} />
         </label>
+        <VoiceRecorder reporterName={name} projectId={projectId} onTranscript={heard} />
+        {clip && clip.rerecord && (
+          <p className="bad">
+            Couldn't hear that clearly{clip.issue ? ` (${clip.issue})` : clip.error ? ` (${clip.error})` : ''}. Please record
+            again, closer to the phone or away from the machines.
+          </p>
+        )}
+        {clip && !clip.rerecord && (
+          <p className={clip.audio_quality === 'noisy' ? 'warn' : 'note'}>
+            {clip.audio_quality === 'noisy'
+              ? `Noisy background${clip.issue ? ` (${clip.issue})` : ''}. Please check the text below carefully before sending.`
+              : 'Here is what the AI heard. Fix anything that is wrong, then submit.'}
+          </p>
+        )}
         <textarea
           id="report-text"
           rows={3}
@@ -316,6 +340,7 @@ export default function ReportPanel({ projectId, userName }: { projectId: number
             <b>{r.reporter_name}</b> <span className="note">{formatDate(r.created_at)}</span>
             <br />“{r.text}”
           </p>
+          <VoiceNote voice={r.voice} />
           <ExtractionCard
             report={r}
             onAnswer={(answer) => send({ text: answer, parent_report_id: r.id })}

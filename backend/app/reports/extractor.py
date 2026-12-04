@@ -9,6 +9,7 @@ from datetime import date
 from typing import Protocol
 
 from ..config import (
+    gemini_http_options,
     GEMINI_API_KEY,
     GEMINI_MODEL,
     GOOGLE_CLOUD_LOCATION,
@@ -56,11 +57,11 @@ class GeminiExtractor:
         if vertex:
             if not GOOGLE_CLOUD_PROJECT:
                 raise ExtractionError("GOOGLE_CLOUD_PROJECT is not set in .env (needed for Vertex AI).")
-            self.client = genai.Client(vertexai=True, project=GOOGLE_CLOUD_PROJECT, location=GOOGLE_CLOUD_LOCATION)
+            self.client = genai.Client(vertexai=True, project=GOOGLE_CLOUD_PROJECT, location=GOOGLE_CLOUD_LOCATION, http_options=gemini_http_options())
         else:
             if not api_key:
                 raise ExtractionError("GEMINI_API_KEY is not set. Add it to the .env file in the project folder.")
-            self.client = genai.Client(api_key=api_key)
+            self.client = genai.Client(api_key=api_key, http_options=gemini_http_options())
         self.model_name = model_name
 
     def extract(self, text: str, report_date: date) -> ExtractionResult:

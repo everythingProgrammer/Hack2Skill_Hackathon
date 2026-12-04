@@ -45,3 +45,11 @@ UPLOADS_DIR = Path(
     or (Path(DATABASE_URL.removeprefix("sqlite:///")).parent / "uploads"
         if DATABASE_URL.startswith("sqlite:///") else PROJECT_ROOT / "data" / "uploads")
 )
+
+
+def gemini_http_options():
+    """Every Gemini call gets a time limit, and timeouts or dropped connections are
+    retried. Without this a stalled connection waits forever (seen in the Phase 7 eval)."""
+    from google.genai import types
+
+    return types.HttpOptions(timeout=90_000, retry_options=types.HttpRetryOptions(attempts=3))

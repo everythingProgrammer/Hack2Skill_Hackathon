@@ -1,0 +1,8 @@
+supervisor {
+  talkButton: '🎤 Hold to talk',
+  voiceTags: [ '🎤 Voice' ],
+  audioPlayers: 1
+}
+saved phase7-supervisor.png
+planner { talkButton: null, voiceTags: [ '🎤 Voice' ], audioPlayers: 1 }
+saved phase7-planner.png

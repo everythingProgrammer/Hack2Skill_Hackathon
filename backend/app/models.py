@@ -293,3 +293,32 @@ class ScheduleUpdate(Base):
 @event.listens_for(ScheduleUpdate, "before_update")
 def _updates_are_read_only(mapper, connection, target: ScheduleUpdate) -> None:
     raise ValueError("Applied updates are an audit record and are never changed.")
+
+
+# ---------------------------------------------------------------- Phase 7: voice
+
+
+class VoiceClip(Base):
+    """A recorded voice report and what the AI heard. The audio file is kept, so the
+    report the supervisor finally sent can always be compared with what they said."""
+
+    __tablename__ = "voice_clips"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    reporter_name: Mapped[str] = mapped_column(String(100))
+    project_id: Mapped[Optional[int]] = mapped_column(ForeignKey("projects.id"))
+    audio_path: Mapped[str] = mapped_column(String)
+    mime_type: Mapped[str] = mapped_column(String(100))
+    size_bytes: Mapped[int] = mapped_column(Integer)
+    model: Mapped[str] = mapped_column(String(100))
+    status: Mapped[str] = mapped_column(String(10))  # "ok" or "failed"
+    error: Mapped[Optional[str]] = mapped_column(String)
+    transcript: Mapped[Optional[str]] = mapped_column(String)  # what the AI heard, never edited
+    language: Mapped[Optional[str]] = mapped_column(String(20))
+    audio_quality: Mapped[Optional[str]] = mapped_column(String(10))  # clear / noisy / unusable
+    issue: Mapped[Optional[str]] = mapped_column(String)
+    report_id: Mapped[Optional[int]] = mapped_column(ForeignKey("reports.id"), unique=True)  # set when sent
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=lambda: datetime.now(timezone.utc))
+
+
+Report.voice_clip = relationship(VoiceClip, uselist=False, viewonly=True)

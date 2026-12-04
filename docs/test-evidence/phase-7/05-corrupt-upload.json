@@ -1,0 +1,11 @@
+{
+    "clip_id": 2,
+    "status": "failed",
+    "error": "Gemini call failed: 400 INVALID_ARGUMENT. {'error': {'code': 400, 'message': 'The provided file is malformed or corrupted and could not be decoded.', 'status': 'INVALID_ARGUMENT'}}",
+    "transcript": null,
+    "language": null,
+    "audio_quality": null,
+    "issue": null,
+    "rerecord": true,
+    "model": "gemini-3.8-flash"
+}

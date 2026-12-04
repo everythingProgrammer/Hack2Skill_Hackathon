@@ -1,0 +1,969 @@
+[
+    {
+        "item_id": 6,
+        "report": {
+            "id": 6,
+            "parent_report_id": null,
+            "reporter_name": "Site supervisor",
+            "source": "text",
+            "voice": null,
+            "text": "Part 3 ke first floor pe slab ka kaam 60 percent ho gaya, kal tak khatam ho jayega",
+            "report_date": "2026-12-04",
+            "created_at": "2026-12-03T20:34:31.810792"
+        },
+        "item": {
+            "location": "Part 3, First Floor",
+            "activity": "slab work",
+            "percent_complete": 60.0,
+            "expected_completion": "2026-12-05",
+            "source_phrase": "Part 3 ke first floor pe slab ka kaam 60 percent ho gaya, kal tak khatam ho jayega"
+        },
+        "follow_up_question": null,
+        "match": {
+            "id": 1,
+            "band": "high",
+            "reason": "Clear match. Suggested to the planner for approval.",
+            "method": "fuzzy+meaning",
+            "candidates": [
+                {
+                    "rank": 1,
+                    "score": 99.6,
+                    "name_score": 100.0,
+                    "location_score": 100.0,
+                    "meaning_score": 98.1,
+                    "activity": {
+                        "id": 47,
+                        "activity_id": "BA-P3-140",
+                        "name": "Slab Works",
+                        "location": "Building A \u203a Part 3 \u203a First Floor",
+                        "status": "IN_PROGRESS",
+                        "percent_complete": 60.0
+                    }
+                },
+                {
+                    "rank": 2,
+                    "score": 88.0,
+                    "name_score": 100.0,
+                    "location_score": 70.0,
+                    "meaning_score": 92.6,
+                    "activity": {
+                        "id": 42,
+                        "activity_id": "BA-P3-70",
+                        "name": "Slab Works",
+                        "location": "Building A \u203a Part 3 \u203a First Basement Floor",
+                        "status": "NOT_STARTED",
+                        "percent_complete": 0.0
+                    }
+                },
+                {
+                    "rank": 3,
+                    "score": 86.3,
+                    "name_score": 100.0,
+                    "location_score": 67.6,
+                    "meaning_score": 88.2,
+                    "activity": {
+                        "id": 64,
+                        "activity_id": "BA-P4-170",
+                        "name": "Slab Works",
+                        "location": "Building A \u203a Part 4 \u203a First Floor",
+                        "status": "NOT_STARTED",
+                        "percent_complete": 0.0
+                    }
+                }
+            ]
+        }
+    },
+    {
+        "item_id": 9,
+        "report": {
+            "id": 9,
+            "parent_report_id": null,
+            "reporter_name": "Site supervisor",
+            "source": "text",
+            "voice": null,
+            "text": "Part 1 mein piles ka kaam 50 percent... nahi nahi, 60 percent ho gaya hai",
+            "report_date": "2026-12-04",
+            "created_at": "2026-12-03T20:34:52.968594"
+        },
+        "item": {
+            "location": "Part 1",
+            "activity": "piling work",
+            "percent_complete": 60.0,
+            "expected_completion": null,
+            "source_phrase": "Part 1 mein piles ka kaam 50 percent... nahi nahi, 60 percent ho gaya hai"
+        },
+        "follow_up_question": null,
+        "match": {
+            "id": 4,
+            "band": "high",
+            "reason": "Clear match. Suggested to the planner for approval.",
+            "method": "fuzzy+meaning",
+            "candidates": [
+                {
+                    "rank": 1,
+                    "score": 96.9,
+                    "name_score": 100.0,
+                    "location_score": 100.0,
+                    "meaning_score": 84.3,
+                    "activity": {
+                        "id": 3,
+                        "activity_id": "BA-P1-30",
+                        "name": "Piles Work",
+                        "location": "Building A \u203a Part 1 \u203a Foundations (-1.4)",
+                        "status": "COMPLETED",
+                        "percent_complete": 100.0
+                    }
+                },
+                {
+                    "rank": 2,
+                    "score": 71.3,
+                    "name_score": 100.0,
+                    "location_score": 32.0,
+                    "meaning_score": 75.6,
+                    "activity": {
+                        "id": 20,
+                        "activity_id": "BA-P2-20",
+                        "name": "Piles Work",
+                        "location": "Building A \u203a Part 2 \u203a Foundations",
+                        "status": "NOT_STARTED",
+                        "percent_complete": 0.0
+                    }
+                },
+                {
+                    "rank": 3,
+                    "score": 57.5,
+                    "name_score": 28.6,
+                    "location_score": 100.0,
+                    "meaning_score": 48.4,
+                    "activity": {
+                        "id": 12,
+                        "activity_id": "BA-P1-80",
+                        "name": "Backfill Works Till (+3)",
+                        "location": "Building A \u203a Part 1 \u203a Backfill And Insulation",
+                        "status": "NOT_STARTED",
+                        "percent_complete": 0.0
+                    }
+                }
+            ]
+        }
+    },
+    {
+        "item_id": 10,
+        "report": {
+            "id": 10,
+            "parent_report_id": null,
+            "reporter_name": "Site supervisor",
+            "source": "text",
+            "voice": null,
+            "text": "Excavation work in Part 2 is going on, it will be done by end of the month.",
+            "report_date": "2026-12-04",
+            "created_at": "2026-12-03T20:38:27.198004"
+        },
+        "item": {
+            "location": "Part 2",
+            "activity": "excavation",
+            "percent_complete": null,
+            "expected_completion": "2026-12-31",
+            "source_phrase": "Excavation work in Part 2 is going on, it will be done by end of the month."
+        },
+        "follow_up_question": "What is the current percentage of completion for the excavation work in Part 2?",
+        "match": {
+            "id": 5,
+            "band": "high",
+            "reason": "Clear match. Suggested to the planner for approval.",
+            "method": "fuzzy+meaning",
+            "candidates": [
+                {
+                    "rank": 1,
+                    "score": 87.6,
+                    "name_score": 88.5,
+                    "location_score": 100.0,
+                    "meaning_score": 64.1,
+                    "activity": {
+                        "id": 19,
+                        "activity_id": "BA-P2-10",
+                        "name": "Excavation  till Level  (-1.4)",
+                        "location": "Building A \u203a Part 2 \u203a Foundations",
+                        "status": "NOT_STARTED",
+                        "percent_complete": 0.0
+                    }
+                },
+                {
+                    "rank": 2,
+                    "score": 62.7,
+                    "name_score": 90.0,
+                    "location_score": 32.0,
+                    "meaning_score": 55.0,
+                    "activity": {
+                        "id": 7,
+                        "activity_id": "BA-P1-20",
+                        "name": "Excavation  till Level  (+3)",
+                        "location": "Building A \u203a Part 1 \u203a Foundations (+3)",
+                        "status": "NOT_STARTED",
+                        "percent_complete": 0.0
+                    }
+                },
+                {
+                    "rank": 3,
+                    "score": 61.9,
+                    "name_score": 90.0,
+                    "location_score": 32.0,
+                    "meaning_score": 50.9,
+                    "activity": {
+                        "id": 34,
+                        "activity_id": "BA-P3-10",
+                        "name": "Excavation  till Level  (+3)",
+                        "location": "Building A \u203a Part 3 \u203a Foundations & SOG Works",
+                        "status": "NOT_STARTED",
+                        "percent_complete": 0.0
+                    }
+                }
+            ]
+        }
+    },
+    {
+        "item_id": 13,
+        "report": {
+            "id": 12,
+            "parent_report_id": null,
+            "reporter_name": "Ravi Kumar",
+            "source": "text",
+            "voice": null,
+            "text": "Part 3 ke first floor pe slab ka kaam 60 percent ho gaya, Part 1 mein piles ka kaam 60 percent, aur columns ka kaam 40 percent ho gaya",
+            "report_date": "2026-12-04",
+            "created_at": "2026-12-03T20:56:22.694802"
+        },
+        "item": {
+            "location": "Part 1",
+            "activity": "piling work",
+            "percent_complete": 60.0,
+            "expected_completion": null,
+            "source_phrase": "Part 1 mein piles ka kaam 60 percent"
+        },
+        "follow_up_question": null,
+        "match": {
+            "id": 8,
+            "band": "high",
+            "reason": "Clear match. Suggested to the planner for approval.",
+            "method": "fuzzy+meaning",
+            "candidates": [
+                {
+                    "rank": 1,
+                    "score": 96.9,
+                    "name_score": 100.0,
+                    "location_score": 100.0,
+                    "meaning_score": 84.3,
+                    "activity": {
+                        "id": 3,
+                        "activity_id": "BA-P1-30",
+                        "name": "Piles Work",
+                        "location": "Building A \u203a Part 1 \u203a Foundations (-1.4)",
+                        "status": "COMPLETED",
+                        "percent_complete": 100.0
+                    }
+                },
+                {
+                    "rank": 2,
+                    "score": 71.3,
+                    "name_score": 100.0,
+                    "location_score": 32.0,
+                    "meaning_score": 75.6,
+                    "activity": {
+                        "id": 20,
+                        "activity_id": "BA-P2-20",
+                        "name": "Piles Work",
+                        "location": "Building A \u203a Part 2 \u203a Foundations",
+                        "status": "NOT_STARTED",
+                        "percent_complete": 0.0
+                    }
+                },
+                {
+                    "rank": 3,
+                    "score": 57.5,
+                    "name_score": 28.6,
+                    "location_score": 100.0,
+                    "meaning_score": 48.4,
+                    "activity": {
+                        "id": 12,
+                        "activity_id": "BA-P1-80",
+                        "name": "Backfill Works Till (+3)",
+                        "location": "Building A \u203a Part 1 \u203a Backfill And Insulation",
+                        "status": "NOT_STARTED",
+                        "percent_complete": 0.0
+                    }
+                }
+            ]
+        }
+    },
+    {
+        "item_id": 14,
+        "report": {
+            "id": 12,
+            "parent_report_id": null,
+            "reporter_name": "Ravi Kumar",
+            "source": "text",
+            "voice": null,
+            "text": "Part 3 ke first floor pe slab ka kaam 60 percent ho gaya, Part 1 mein piles ka kaam 60 percent, aur columns ka kaam 40 percent ho gaya",
+            "report_date": "2026-12-04",
+            "created_at": "2026-12-03T20:56:22.694802"
+        },
+        "item": {
+            "location": "Part 1",
+            "activity": "column work",
+            "percent_complete": 40.0,
+            "expected_completion": null,
+            "source_phrase": "aur columns ka kaam 40 percent ho gaya"
+        },
+        "follow_up_question": null,
+        "match": {
+            "id": 9,
+            "band": "high",
+            "reason": "Clear match. Suggested to the planner for approval.",
+            "method": "fuzzy+meaning",
+            "candidates": [
+                {
+                    "rank": 1,
+                    "score": 92.9,
+                    "name_score": 100.0,
+                    "location_score": 100.0,
+                    "meaning_score": 64.5,
+                    "activity": {
+                        "id": 13,
+                        "activity_id": "BA-P1-110",
+                        "name": "Columns",
+                        "location": "Building A \u203a Part 1 \u203a First Basement Floor",
+                        "status": "NOT_STARTED",
+                        "percent_complete": 0.0
+                    }
+                },
+                {
+                    "rank": 2,
+                    "score": 85.0,
+                    "name_score": 85.0,
+                    "location_score": 100.0,
+                    "meaning_score": 58.7,
+                    "activity": {
+                        "id": 18,
+                        "activity_id": "BA-P1-60",
+                        "name": "Columns And Retaining Wall",
+                        "location": "Building A \u203a Part 1 \u203a First Basement Floor",
+                        "status": "NOT_STARTED",
+                        "percent_complete": 0.0
+                    }
+                },
+                {
+                    "rank": 3,
+                    "score": 69.5,
+                    "name_score": 100.0,
+                    "location_score": 32.0,
+                    "meaning_score": 66.4,
+                    "activity": {
+                        "id": 46,
+                        "activity_id": "BA-P3-130",
+                        "name": "Columns",
+                        "location": "Building A \u203a Part 3 \u203a First Floor",
+                        "status": "NOT_STARTED",
+                        "percent_complete": 0.0
+                    }
+                }
+            ]
+        }
+    },
+    {
+        "item_id": 18,
+        "report": {
+            "id": 14,
+            "parent_report_id": 13,
+            "reporter_name": "Ravi Kumar",
+            "source": "text",
+            "voice": null,
+            "text": "Part 4 first floor",
+            "report_date": "2026-12-04",
+            "created_at": "2026-12-03T20:56:58.077522"
+        },
+        "item": {
+            "location": "Part 3, First Floor",
+            "activity": "slab work",
+            "percent_complete": 60.0,
+            "expected_completion": null,
+            "source_phrase": "Part 3 ke first floor pe slab ka kaam 60 percent ho gaya"
+        },
+        "follow_up_question": null,
+        "match": {
+            "id": 13,
+            "band": "high",
+            "reason": "Clear match. Suggested to the planner for approval.",
+            "method": "fuzzy+meaning",
+            "candidates": [
+                {
+                    "rank": 1,
+                    "score": 99.6,
+                    "name_score": 100.0,
+                    "location_score": 100.0,
+                    "meaning_score": 98.1,
+                    "activity": {
+                        "id": 47,
+                        "activity_id": "BA-P3-140",
+                        "name": "Slab Works",
+                        "location": "Building A \u203a Part 3 \u203a First Floor",
+                        "status": "IN_PROGRESS",
+                        "percent_complete": 60.0
+                    }
+                },
+                {
+                    "rank": 2,
+                    "score": 88.0,
+                    "name_score": 100.0,
+                    "location_score": 70.0,
+                    "meaning_score": 92.6,
+                    "activity": {
+                        "id": 42,
+                        "activity_id": "BA-P3-70",
+                        "name": "Slab Works",
+                        "location": "Building A \u203a Part 3 \u203a First Basement Floor",
+                        "status": "NOT_STARTED",
+                        "percent_complete": 0.0
+                    }
+                },
+                {
+                    "rank": 3,
+                    "score": 86.3,
+                    "name_score": 100.0,
+                    "location_score": 67.6,
+                    "meaning_score": 88.2,
+                    "activity": {
+                        "id": 64,
+                        "activity_id": "BA-P4-170",
+                        "name": "Slab Works",
+                        "location": "Building A \u203a Part 4 \u203a First Floor",
+                        "status": "NOT_STARTED",
+                        "percent_complete": 0.0
+                    }
+                }
+            ]
+        }
+    },
+    {
+        "item_id": 19,
+        "report": {
+            "id": 14,
+            "parent_report_id": 13,
+            "reporter_name": "Ravi Kumar",
+            "source": "text",
+            "voice": null,
+            "text": "Part 4 first floor",
+            "report_date": "2026-12-04",
+            "created_at": "2026-12-03T20:56:58.077522"
+        },
+        "item": {
+            "location": "Part 1",
+            "activity": "piling work",
+            "percent_complete": 60.0,
+            "expected_completion": null,
+            "source_phrase": "Part 1 mein piles ka kaam 60 percent"
+        },
+        "follow_up_question": null,
+        "match": {
+            "id": 14,
+            "band": "high",
+            "reason": "Clear match. Suggested to the planner for approval.",
+            "method": "fuzzy+meaning",
+            "candidates": [
+                {
+                    "rank": 1,
+                    "score": 96.9,
+                    "name_score": 100.0,
+                    "location_score": 100.0,
+                    "meaning_score": 84.3,
+                    "activity": {
+                        "id": 3,
+                        "activity_id": "BA-P1-30",
+                        "name": "Piles Work",
+                        "location": "Building A \u203a Part 1 \u203a Foundations (-1.4)",
+                        "status": "COMPLETED",
+                        "percent_complete": 100.0
+                    }
+                },
+                {
+                    "rank": 2,
+                    "score": 71.3,
+                    "name_score": 100.0,
+                    "location_score": 32.0,
+                    "meaning_score": 75.6,
+                    "activity": {
+                        "id": 20,
+                        "activity_id": "BA-P2-20",
+                        "name": "Piles Work",
+                        "location": "Building A \u203a Part 2 \u203a Foundations",
+                        "status": "NOT_STARTED",
+                        "percent_complete": 0.0
+                    }
+                },
+                {
+                    "rank": 3,
+                    "score": 57.5,
+                    "name_score": 28.6,
+                    "location_score": 100.0,
+                    "meaning_score": 48.4,
+                    "activity": {
+                        "id": 12,
+                        "activity_id": "BA-P1-80",
+                        "name": "Backfill Works Till (+3)",
+                        "location": "Building A \u203a Part 1 \u203a Backfill And Insulation",
+                        "status": "NOT_STARTED",
+                        "percent_complete": 0.0
+                    }
+                }
+            ]
+        }
+    },
+    {
+        "item_id": 20,
+        "report": {
+            "id": 14,
+            "parent_report_id": 13,
+            "reporter_name": "Ravi Kumar",
+            "source": "text",
+            "voice": null,
+            "text": "Part 4 first floor",
+            "report_date": "2026-12-04",
+            "created_at": "2026-12-03T20:56:58.077522"
+        },
+        "item": {
+            "location": "Part 4, First Floor",
+            "activity": "columns work",
+            "percent_complete": 40.0,
+            "expected_completion": null,
+            "source_phrase": "aur columns ka kaam 40 percent ho gaya / Part 4 first floor"
+        },
+        "follow_up_question": null,
+        "match": {
+            "id": 15,
+            "band": "high",
+            "reason": "Clear match. Suggested to the planner for approval.",
+            "method": "fuzzy+meaning",
+            "candidates": [
+                {
+                    "rank": 1,
+                    "score": 98.4,
+                    "name_score": 100.0,
+                    "location_score": 100.0,
+                    "meaning_score": 91.9,
+                    "activity": {
+                        "id": 63,
+                        "activity_id": "BA-P4-160",
+                        "name": "Columns",
+                        "location": "Building A \u203a Part 4 \u203a First Floor",
+                        "status": "NOT_STARTED",
+                        "percent_complete": 0.0
+                    }
+                },
+                {
+                    "rank": 2,
+                    "score": 85.7,
+                    "name_score": 100.0,
+                    "location_score": 70.0,
+                    "meaning_score": 81.1,
+                    "activity": {
+                        "id": 59,
+                        "activity_id": "BA-P4-80",
+                        "name": "Columns",
+                        "location": "Building A \u203a Part 4 \u203a First Basement Floor",
+                        "status": "NOT_STARTED",
+                        "percent_complete": 0.0
+                    }
+                },
+                {
+                    "rank": 3,
+                    "score": 85.0,
+                    "name_score": 100.0,
+                    "location_score": 67.6,
+                    "meaning_score": 81.5,
+                    "activity": {
+                        "id": 46,
+                        "activity_id": "BA-P3-130",
+                        "name": "Columns",
+                        "location": "Building A \u203a Part 3 \u203a First Floor",
+                        "status": "NOT_STARTED",
+                        "percent_complete": 0.0
+                    }
+                }
+            ]
+        }
+    },
+    {
+        "item_id": 23,
+        "report": {
+            "id": 16,
+            "parent_report_id": 15,
+            "reporter_name": "Ravi Kumar",
+            "source": "text",
+            "voice": null,
+            "text": "Part 3 first floor",
+            "report_date": "2026-12-04",
+            "created_at": "2026-12-03T21:02:08.484384"
+        },
+        "item": {
+            "location": "Part 3, First Floor",
+            "activity": "slab work",
+            "percent_complete": 30.0,
+            "expected_completion": null,
+            "source_phrase": "aur slab bhi 30 percent ho gaya; Part 3 first floor"
+        },
+        "follow_up_question": null,
+        "match": {
+            "id": 18,
+            "band": "high",
+            "reason": "Clear match. Suggested to the planner for approval.",
+            "method": "fuzzy+meaning",
+            "candidates": [
+                {
+                    "rank": 1,
+                    "score": 99.6,
+                    "name_score": 100.0,
+                    "location_score": 100.0,
+                    "meaning_score": 98.1,
+                    "activity": {
+                        "id": 47,
+                        "activity_id": "BA-P3-140",
+                        "name": "Slab Works",
+                        "location": "Building A \u203a Part 3 \u203a First Floor",
+                        "status": "IN_PROGRESS",
+                        "percent_complete": 60.0
+                    }
+                },
+                {
+                    "rank": 2,
+                    "score": 88.0,
+                    "name_score": 100.0,
+                    "location_score": 70.0,
+                    "meaning_score": 92.6,
+                    "activity": {
+                        "id": 42,
+                        "activity_id": "BA-P3-70",
+                        "name": "Slab Works",
+                        "location": "Building A \u203a Part 3 \u203a First Basement Floor",
+                        "status": "NOT_STARTED",
+                        "percent_complete": 0.0
+                    }
+                },
+                {
+                    "rank": 3,
+                    "score": 86.3,
+                    "name_score": 100.0,
+                    "location_score": 67.6,
+                    "meaning_score": 88.2,
+                    "activity": {
+                        "id": 64,
+                        "activity_id": "BA-P4-170",
+                        "name": "Slab Works",
+                        "location": "Building A \u203a Part 4 \u203a First Floor",
+                        "status": "NOT_STARTED",
+                        "percent_complete": 0.0
+                    }
+                }
+            ]
+        }
+    },
+    {
+        "item_id": 28,
+        "report": {
+            "id": 20,
+            "parent_report_id": null,
+            "reporter_name": "Ravi Kumar",
+            "source": "voice",
+            "voice": {
+                "clip_id": 1,
+                "transcript": "Part 3 first floor pe slab ka kaam 30 percent ho gaya hai, the 20th of December tak khatam ho jaayega.",
+                "audio_quality": "clear",
+                "edited": false
+            },
+            "text": "Part 3 first floor pe slab ka kaam 30 percent ho gaya hai, the 20th of December tak khatam ho jaayega.",
+            "report_date": "2026-12-04",
+            "created_at": "2026-12-04T17:11:21.617913"
+        },
+        "item": {
+            "location": "Part 3, First Floor",
+            "activity": "slab work",
+            "percent_complete": 30.0,
+            "expected_completion": "2026-12-20",
+            "source_phrase": "Part 3 first floor pe slab ka kaam 30 percent ho gaya hai, the 20th of December tak khatam ho jaayega."
+        },
+        "follow_up_question": null,
+        "match": {
+            "id": 23,
+            "band": "high",
+            "reason": "Clear match. Suggested to the planner for approval.",
+            "method": "fuzzy+meaning",
+            "candidates": [
+                {
+                    "rank": 1,
+                    "score": 99.6,
+                    "name_score": 100.0,
+                    "location_score": 100.0,
+                    "meaning_score": 98.1,
+                    "activity": {
+                        "id": 47,
+                        "activity_id": "BA-P3-140",
+                        "name": "Slab Works",
+                        "location": "Building A \u203a Part 3 \u203a First Floor",
+                        "status": "IN_PROGRESS",
+                        "percent_complete": 60.0
+                    }
+                },
+                {
+                    "rank": 2,
+                    "score": 88.0,
+                    "name_score": 100.0,
+                    "location_score": 70.0,
+                    "meaning_score": 92.6,
+                    "activity": {
+                        "id": 42,
+                        "activity_id": "BA-P3-70",
+                        "name": "Slab Works",
+                        "location": "Building A \u203a Part 3 \u203a First Basement Floor",
+                        "status": "NOT_STARTED",
+                        "percent_complete": 0.0
+                    }
+                },
+                {
+                    "rank": 3,
+                    "score": 86.3,
+                    "name_score": 100.0,
+                    "location_score": 67.6,
+                    "meaning_score": 88.2,
+                    "activity": {
+                        "id": 64,
+                        "activity_id": "BA-P4-170",
+                        "name": "Slab Works",
+                        "location": "Building A \u203a Part 4 \u203a First Floor",
+                        "status": "NOT_STARTED",
+                        "percent_complete": 0.0
+                    }
+                }
+            ]
+        }
+    },
+    {
+        "item_id": 7,
+        "report": {
+            "id": 7,
+            "parent_report_id": null,
+            "reporter_name": "Site supervisor",
+            "source": "text",
+            "voice": null,
+            "text": "Building A first floor slab 50 percent",
+            "report_date": "2026-12-04",
+            "created_at": "2026-12-03T20:34:40.629034"
+        },
+        "item": {
+            "location": "Building A, First Floor",
+            "activity": "slab work",
+            "percent_complete": 50.0,
+            "expected_completion": null,
+            "source_phrase": "Building A first floor slab 50 percent"
+        },
+        "follow_up_question": null,
+        "match": {
+            "id": 2,
+            "band": "medium",
+            "reason": "Likely, but the planner should pick from the candidates. Why: two activities fit about equally well.",
+            "method": "fuzzy+meaning",
+            "candidates": [
+                {
+                    "rank": 1,
+                    "score": 99.0,
+                    "name_score": 100.0,
+                    "location_score": 100.0,
+                    "meaning_score": 95.2,
+                    "activity": {
+                        "id": 47,
+                        "activity_id": "BA-P3-140",
+                        "name": "Slab Works",
+                        "location": "Building A \u203a Part 3 \u203a First Floor",
+                        "status": "IN_PROGRESS",
+                        "percent_complete": 60.0
+                    }
+                },
+                {
+                    "rank": 2,
+                    "score": 98.8,
+                    "name_score": 100.0,
+                    "location_score": 100.0,
+                    "meaning_score": 94.0,
+                    "activity": {
+                        "id": 64,
+                        "activity_id": "BA-P4-170",
+                        "name": "Slab Works",
+                        "location": "Building A \u203a Part 4 \u203a First Floor",
+                        "status": "NOT_STARTED",
+                        "percent_complete": 0.0
+                    }
+                },
+                {
+                    "rank": 3,
+                    "score": 87.1,
+                    "name_score": 100.0,
+                    "location_score": 70.0,
+                    "meaning_score": 88.1,
+                    "activity": {
+                        "id": 42,
+                        "activity_id": "BA-P3-70",
+                        "name": "Slab Works",
+                        "location": "Building A \u203a Part 3 \u203a First Basement Floor",
+                        "status": "NOT_STARTED",
+                        "percent_complete": 0.0
+                    }
+                }
+            ]
+        }
+    },
+    {
+        "item_id": 8,
+        "report": {
+            "id": 8,
+            "parent_report_id": null,
+            "reporter_name": "Site supervisor",
+            "source": "text",
+            "voice": null,
+            "text": "columns ka kaam 40 percent ho gaya",
+            "report_date": "2026-12-04",
+            "created_at": "2026-12-03T20:34:46.251662"
+        },
+        "item": {
+            "location": null,
+            "activity": "column work",
+            "percent_complete": 40.0,
+            "expected_completion": null,
+            "source_phrase": "columns ka kaam 40 percent ho gaya"
+        },
+        "follow_up_question": "Ye columns ka kaam kis location ya floor par chal raha hai?",
+        "match": {
+            "id": 3,
+            "band": "low",
+            "reason": "Not sure. Ask the supervisor to clarify, or the planner picks by hand. Why: no location was given; three or more activities fit equally well.",
+            "method": "fuzzy+meaning",
+            "candidates": [
+                {
+                    "rank": 1,
+                    "score": 66.0,
+                    "name_score": 100.0,
+                    "location_score": null,
+                    "meaning_score": 52.7,
+                    "activity": {
+                        "id": 46,
+                        "activity_id": "BA-P3-130",
+                        "name": "Columns",
+                        "location": "Building A \u203a Part 3 \u203a First Floor",
+                        "status": "NOT_STARTED",
+                        "percent_complete": 0.0
+                    }
+                },
+                {
+                    "rank": 2,
+                    "score": 65.8,
+                    "name_score": 100.0,
+                    "location_score": null,
+                    "meaning_score": 51.5,
+                    "activity": {
+                        "id": 63,
+                        "activity_id": "BA-P4-160",
+                        "name": "Columns",
+                        "location": "Building A \u203a Part 4 \u203a First Floor",
+                        "status": "NOT_STARTED",
+                        "percent_complete": 0.0
+                    }
+                },
+                {
+                    "rank": 3,
+                    "score": 65.4,
+                    "name_score": 100.0,
+                    "location_score": null,
+                    "meaning_score": 49.5,
+                    "activity": {
+                        "id": 45,
+                        "activity_id": "BA-P3-90",
+                        "name": "Columns",
+                        "location": "Building A \u203a Part 3 \u203a Ground Floor",
+                        "status": "NOT_STARTED",
+                        "percent_complete": 0.0
+                    }
+                }
+            ]
+        }
+    },
+    {
+        "item_id": 11,
+        "report": {
+            "id": 11,
+            "parent_report_id": null,
+            "reporter_name": "Site supervisor",
+            "source": "text",
+            "voice": null,
+            "text": "Slab work ka kaam 50% hogya hai , 4 din mai pura hojaega",
+            "report_date": "2026-12-04",
+            "created_at": "2026-12-03T20:39:37.000990"
+        },
+        "item": {
+            "location": null,
+            "activity": "slab work",
+            "percent_complete": 50.0,
+            "expected_completion": "2026-12-08",
+            "source_phrase": "Slab work ka kaam 50% hogya hai , 4 din mai pura hojaega"
+        },
+        "follow_up_question": "Ye slab work kaunse tower ya floor pe ho raha hai?",
+        "match": {
+            "id": 6,
+            "band": "low",
+            "reason": "Not sure. Ask the supervisor to clarify, or the planner picks by hand. Why: no location was given; three or more activities fit equally well.",
+            "method": "fuzzy+meaning",
+            "candidates": [
+                {
+                    "rank": 1,
+                    "score": 67.2,
+                    "name_score": 100.0,
+                    "location_score": null,
+                    "meaning_score": 58.4,
+                    "activity": {
+                        "id": 44,
+                        "activity_id": "BA-P3-120",
+                        "name": "Slab Works",
+                        "location": "Building A \u203a Part 3 \u203a Ground Floor",
+                        "status": "NOT_STARTED",
+                        "percent_complete": 0.0
+                    }
+                },
+                {
+                    "rank": 2,
+                    "score": 67.1,
+                    "name_score": 100.0,
+                    "location_score": null,
+                    "meaning_score": 58.2,
+                    "activity": {
+                        "id": 61,
+                        "activity_id": "BA-P4-140",
+                        "name": "Slab Works",
+                        "location": "Building A \u203a Part 4 \u203a Ground Floor",
+                        "status": "NOT_STARTED",
+                        "percent_complete": 0.0
+                    }
+                },
+                {
+                    "rank": 3,
+                    "score": 67.0,
+                    "name_score": 100.0,
+                    "location_score": null,
+                    "meaning_score": 57.3,
+                    "activity": {
+                        "id": 47,
+                        "activity_id": "BA-P3-140",
+                        "name": "Slab Works",
+                        "location": "Building A \u203a Part 3 \u203a First Floor",
+                        "status": "IN_PROGRESS",
+                        "percent_complete": 60.0
+                    }
+                }
+            ]
+        }
+    }
+]
