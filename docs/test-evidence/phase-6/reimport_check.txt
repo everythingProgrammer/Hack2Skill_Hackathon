@@ -1,0 +1,29 @@
+Applied updates read from http://localhost:8000/api/review/updates?project_id=1
+5 applied updates on 3 activities: BA-P1-30, BA-P2-140, BA-P3-140
+
+Activities:    original 66, XER 66, MSPDI 66
+Relationships: original 84, XER 84, MSPDI 84
+
+Applied activities (expected = app's final 'after' value):
+  BA-P1-30 Piles Work (% type DURATION)
+    percent       expected 100.0              XER 100.0              MSPDI 100.0              ok
+    status        expected COMPLETED          XER COMPLETED          MSPDI (n/a)              ok
+    actual start  expected 2026-12-04 08:00   XER 2026-12-04 08:00   MSPDI 2026-12-04 08:00   ok
+    actual finish expected 2026-12-04 17:00   XER 2026-12-04 17:00   MSPDI 2026-12-04 17:00   ok
+    finish        expected 2026-12-04 17:00   XER 2026-12-04 17:00   MSPDI 2026-12-04 17:00   ok
+  BA-P2-140 Columns (% type DURATION)
+    percent       expected 50.0               XER 50.0               MSPDI 50.0               ok
+    status        expected IN_PROGRESS        XER IN_PROGRESS        MSPDI (n/a)              ok
+    actual start  expected 2026-12-04 08:00   XER 2026-12-04 08:00   MSPDI 2026-12-04 08:00   ok
+    actual finish expected None               XER None               MSPDI None               ok
+    finish        expected 2013-02-07 17:00   XER 2013-02-07 17:00   MSPDI 2013-02-07 17:00   ok
+  BA-P3-140 Slab Works (% type DURATION)
+    percent       expected 60.0               XER 60.0               MSPDI 60.0               ok
+    status        expected IN_PROGRESS        XER IN_PROGRESS        MSPDI (n/a)              ok
+    actual start  expected 2026-12-04 08:00   XER 2026-12-04 08:00   MSPDI 2026-12-04 08:00   ok
+    actual finish expected None               XER None               MSPDI None               ok
+    finish        expected 2026-12-20 17:00   XER 2026-12-20 17:00   MSPDI 2026-12-20 17:00   ok
+
+Other activities identical to the original in both exports: 63 of 63
+
+PASS

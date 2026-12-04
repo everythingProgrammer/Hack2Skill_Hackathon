@@ -157,7 +157,27 @@ export type DecisionRecord = {
   proposed: { band: string | null; activity: ActivityRef | null; percent_complete: number | null; expected_finish: string | null }
   approved: { activity: ActivityRef; percent_complete: number; expected_finish: string | null } | null
   original: { percent_complete: number; status: string; start: string | null; finish: string | null } | null
+  applied: AppliedBrief | null
 }
+
+export type ScheduleValues = {
+  percent_complete: number
+  status: string
+  actual_start: string | null
+  actual_finish: string | null
+  finish: string | null
+}
+
+export type AppliedBrief = { id: number; applied_by: string; applied_at: string; before: ScheduleValues; after: ScheduleValues }
+
+export type AppliedChange = AppliedBrief & {
+  decision_id: number
+  activity: { id: number; activity_id: string; name: string }
+  approved_by: string
+  report: ReportRef
+}
+
+export type UpdatesSummary = { pending: number; applied: AppliedChange[] }
 
 export type OpenQuestion = {
   decision_id: number

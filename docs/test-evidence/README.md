@@ -11,6 +11,7 @@ One folder per phase. Each holds that phase's "done when" test from the
 | [Phase 3](phase-3/) | At least 8 of 10 test reports extract correctly with real Gemini | Passed, 8 of 10 (Mac, Vertex AI) |
 | [Phase 4](phase-4/) | The correct activity is ranked first for most test reports, and vague reports land in the low band | Passed, 16 of 16 first, 4 of 4 vague in low (Mac, with and without embeddings) |
 | [Phase 5](phase-5/) | A supervisor's report appears in the planner's queue; approving changes nothing yet, rejecting leaves the schedule as it was | Passed (Mac, real Gemini; cloud click-through) |
+| [Phase 6](phase-6/) | Approved updates apply to the schedule with before/after kept; MSPDI and XER exports read back with the new values and everything else unchanged | Passed (Mac, real Gemini); re-import check 3 updated + 63 unchanged activities |
 
 Where the tests ran:
 

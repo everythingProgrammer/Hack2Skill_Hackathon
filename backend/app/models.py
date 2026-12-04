@@ -250,3 +250,46 @@ class PlannerDecision(Base):
 @event.listens_for(PlannerDecision, "before_update")
 def _decisions_are_read_only(mapper, connection, target: PlannerDecision) -> None:
     raise ValueError("Planner decisions are an audit record and are never changed.")
+
+
+# ---------------------------------------------------------------- Phase 6: apply and export
+
+
+class SourceFile(Base):
+    """The original schedule file a project was imported from (kept so exports
+    start from the planner's real file, with everything we don't read intact)."""
+
+    __tablename__ = "source_files"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    project_id: Mapped[int] = mapped_column(ForeignKey("projects.id"), unique=True)
+    path: Mapped[str] = mapped_column(String)
+    charset: Mapped[str] = mapped_column(String(30))
+
+
+class ScheduleUpdate(Base):
+    """One approved decision applied to one activity: the values before and after.
+
+    Written once, never changed (audit record). Together with PlannerDecision it
+    answers: who reported what, who approved what, and what actually changed.
+    """
+
+    __tablename__ = "schedule_updates"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    decision_id: Mapped[int] = mapped_column(ForeignKey("planner_decisions.id"), unique=True)
+    project_id: Mapped[int] = mapped_column(ForeignKey("projects.id"), index=True)
+    activity_id: Mapped[int] = mapped_column(ForeignKey("activities.id"), index=True)
+    applied_by: Mapped[str] = mapped_column(String(100))
+    applied_at: Mapped[datetime] = mapped_column(DateTime, default=lambda: datetime.now(timezone.utc))
+
+    before: Mapped[dict] = mapped_column(JSON)  # percent_complete, status, actual_start, actual_finish, finish
+    after: Mapped[dict] = mapped_column(JSON)
+
+    decision: Mapped[PlannerDecision] = relationship()
+    activity: Mapped[Activity] = relationship()
+
+
+@event.listens_for(ScheduleUpdate, "before_update")
+def _updates_are_read_only(mapper, connection, target: ScheduleUpdate) -> None:
+    raise ValueError("Applied updates are an audit record and are never changed.")

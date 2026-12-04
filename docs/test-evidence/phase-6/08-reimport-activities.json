@@ -1,0 +1,68 @@
+[
+  {
+    "project_id": 1,
+    "activity_id": "BA-P1-30",
+    "name": "Piles Work",
+    "status": "COMPLETED",
+    "percent_complete": 100.0,
+    "actual_start": null,
+    "actual_finish": null,
+    "start": "2012-05-24T08:00:00",
+    "finish": "2026-12-04T17:00:00"
+  },
+  {
+    "project_id": 2,
+    "activity_id": "BA-P1-30",
+    "name": "Piles Work",
+    "status": "COMPLETED",
+    "percent_complete": 100.0,
+    "actual_start": null,
+    "actual_finish": null,
+    "start": "2026-12-04T08:00:00",
+    "finish": "2026-12-04T17:00:00"
+  },
+  {
+    "project_id": 1,
+    "activity_id": "BA-P2-140",
+    "name": "Columns",
+    "status": "IN_PROGRESS",
+    "percent_complete": 50.0,
+    "actual_start": null,
+    "actual_finish": null,
+    "start": "2013-01-24T08:00:00",
+    "finish": "2013-02-07T17:00:00"
+  },
+  {
+    "project_id": 2,
+    "activity_id": "BA-P2-140",
+    "name": "Columns",
+    "status": "IN_PROGRESS",
+    "percent_complete": 50.0,
+    "actual_start": null,
+    "actual_finish": null,
+    "start": "2026-12-04T08:00:00",
+    "finish": "2013-02-07T17:00:00"
+  },
+  {
+    "project_id": 1,
+    "activity_id": "BA-P3-140",
+    "name": "Slab Works",
+    "status": "IN_PROGRESS",
+    "percent_complete": 60.0,
+    "actual_start": null,
+    "actual_finish": null,
+    "start": "2013-01-28T08:00:00",
+    "finish": "2026-12-20T17:00:00"
+  },
+  {
+    "project_id": 2,
+    "activity_id": "BA-P3-140",
+    "name": "Slab Works",
+    "status": "IN_PROGRESS",
+    "percent_complete": 60.0,
+    "actual_start": null,
+    "actual_finish": null,
+    "start": "2026-12-04T08:00:00",
+    "finish": "2026-12-20T17:00:00"
+  }
+]

@@ -26,5 +26,5 @@ def require_planner(
 ) -> str:
     """FastAPI dependency: only the planner may decide. Returns the planner's name."""
     if x_sitesync_role != "planner":
-        raise HTTPException(403, "Only the planner can approve, reject or send back an update.")
+        raise HTTPException(403, "Only the planner can approve, reject, send back or apply an update.")
     return x_sitesync_user.strip() or "Planner"

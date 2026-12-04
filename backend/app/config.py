@@ -37,3 +37,11 @@ def gemini_status() -> str:
 # Phase 4: matching. Embeddings add a "meaning" score; set MATCH_USE_EMBEDDINGS=false to turn off.
 EMBEDDING_MODEL = os.getenv("EMBEDDING_MODEL", "text-embedding-005")
 MATCH_USE_EMBEDDINGS = os.getenv("MATCH_USE_EMBEDDINGS", "true").lower() in ("1", "true", "yes")
+
+# Phase 6: original schedule files are kept here so exports start from them.
+# Defaults to an "uploads" folder next to the SQLite file (data/uploads).
+UPLOADS_DIR = Path(
+    os.getenv("UPLOADS_DIR")
+    or (Path(DATABASE_URL.removeprefix("sqlite:///")).parent / "uploads"
+        if DATABASE_URL.startswith("sqlite:///") else PROJECT_ROOT / "data" / "uploads")
+)

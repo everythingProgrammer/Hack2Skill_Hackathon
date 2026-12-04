@@ -1,0 +1,159 @@
+SiteSync AI, Phase 4 match eval (RapidFuzz only)
+Run at 2026-12-04T15:05:08+00:00
+Bands: high >= 75, medium 50-74, low < 50. Scores rank; they are not probabilities.
+
+[PASS] case 1 (TERMINAL BUILDING-AIRPORT): "Building A Part 3 ke first floor pe slab ka kaam 60 percent"
+    extracted: location='Building A, Part 3, First Floor', activity='slab casting'   expected: BA-P3-140
+    band: HIGH (fuzzy) - Clear match. Suggested to the planner for approval.
+    1. BA-P3-140           91.3  Slab Works @ Building A › Part 3 › First Floor   (name 84.1, location 100.0)
+    2. BA-P3-70            82.3  Slab Works @ Building A › Part 3 › First Basement Floor   (name 84.1, location 80.0)
+    3. BA-P4-170           81.6  Slab Works @ Building A › Part 4 › First Floor   (name 84.1, location 78.5)
+
+[PASS] case 2 (TERMINAL BUILDING-AIRPORT): "Part 1 mein piling 60 percent"
+    extracted: location='Part 1', activity='piling'   expected: BA-P1-30
+    band: HIGH (fuzzy) - Clear match. Suggested to the planner for approval.
+    1. BA-P1-30           100.0  Piles Work @ Building A › Part 1 › Foundations (-1.4)   (name 100.0, location 100.0)
+    2. BA-P2-20            69.4  Piles Work @ Building A › Part 2 › Foundations   (name 100.0, location 32.0)
+    3. BA-P1-80            60.7  Backfill Works Till (+3) @ Building A › Part 1 › Backfill And Insulation   (name 28.6, location 100.0)
+
+[PASS] case 3 (TERMINAL BUILDING-AIRPORT): "Part 2 ground floor columns 40 percent"
+    extracted: location='Part 2, Ground Floor', activity='columns'   expected: BA-P2-140
+    band: HIGH (fuzzy) - Clear match. Suggested to the planner for approval.
+    1. BA-P2-140          100.0  Columns @ Building A › Part 2 › Ground Floor   (name 100.0, location 100.0)
+    2. BA-P3-90            85.5  Columns @ Building A › Part 3 › Ground Floor   (name 100.0, location 67.8)
+    3. BA-P4-130           85.5  Columns @ Building A › Part 4 › Ground Floor   (name 100.0, location 67.8)
+
+[PASS] case 4 (TERMINAL BUILDING-AIRPORT): "Part 4 first floor ke columns complete"
+    extracted: location='Building A, Part 4, 1st floor', activity='column work'   expected: BA-P4-160
+    band: HIGH (fuzzy) - Clear match. Suggested to the planner for approval.
+    1. BA-P4-160           98.4  Columns @ Building A › Part 4 › First Floor   (name 100.0, location 96.5)
+    2. BA-P4-130           89.4  Columns @ Building A › Part 4 › Ground Floor   (name 100.0, location 76.5)
+    3. BA-P4-80            89.4  Columns @ Building A › Part 4 › First Basement Floor   (name 100.0, location 76.5)
+
+[PASS] case 5 (TERMINAL BUILDING-AIRPORT): "Part 1 basement 1 hollow core slab 20 percent"
+    extracted: location='Part 1, First Basement', activity='hollow core slab'   expected: BA-P1-140
+    band: HIGH (fuzzy) - Clear match. Suggested to the planner for approval.
+    1. BA-P1-140          100.0  Hollow Core Slab Works @ Building A › Part 1 › First Basement Floor   (name 100.0, location 100.0)
+    2. BA-P2-120           85.6  Hollow Core Slab @ Building A › Part 2 › First Basement Floor   (name 100.0, location 68.0)
+    3. BA-P3-80            85.6  Hollow Core Slab @ Building A › Part 3 › First Basement Floor   (name 100.0, location 68.0)
+
+[PASS] case 6 (TERMINAL BUILDING-AIRPORT): "Part 4 foundation backfilling done"
+    extracted: location='Part 4 foundations', activity='backfilling'   expected: BA-P4-60
+    band: HIGH (fuzzy) - Clear match. Suggested to the planner for approval.
+    1. BA-P4-60           100.0  Backfill Works @ Building A › Part 4 › Foundations   (name 100.0, location 100.0)
+    2. BA-P2-70            71.9  Backfill Works @ Building A › Part 2 › Foundations   (name 100.0, location 37.5)
+    3. BA-P3-60            71.9  Backfill Works @ Building A › Part 3 › Foundations & SOG Works   (name 100.0, location 37.5)
+
+[PASS] case 7 (TERMINAL BUILDING-AIRPORT): "Part 3 excavation till plus 3 level 70 percent"
+    extracted: location='Part 3', activity='excavation till level +3'   expected: BA-P3-10
+    band: HIGH (fuzzy) - Clear match. Suggested to the planner for approval.
+    1. BA-P3-10            98.9  Excavation  till Level  (+3) @ Building A › Part 3 › Foundations & SOG Works   (name 98.0, location 100.0)
+    2. BA-P1-20            71.9  Excavation  till Level  (+3) @ Building A › Part 1 › Foundations (+3)   (name 98.0, location 40.0)
+    3. BA-P1-10            64.9  Excavation  till Level  (-1.4) @ Building A › Part 1 › Foundations (-1.4)   (name 91.8, location 32.0)
+
+[PASS] case 8 (TERMINAL BUILDING-AIRPORT): "Part 2 second basement RC SOG pour 50 percent"
+    extracted: location='Part 2, second basement', activity='RCC slab on grade'   expected: BA-P2-110
+    band: HIGH (fuzzy) - Clear match. Suggested to the planner for approval.
+    1. BA-P2-110          100.0  R.C SOG @ Building A › Part 2 › Second Basement Floor   (name 100.0, location 100.0)
+    2. BA-P2-100           90.8  P.C SOG @ Building A › Part 2 › Second Basement Floor   (name 83.3, location 100.0)
+    3. BA-P4-120           85.6  R.C SOG @ Building A › Part 4 › Second Basement Floor   (name 100.0, location 68.1)
+
+[PASS] case 9 (Expressway Project): "Wadi bridge east bound pier 3 pile cap concreting done"
+    extracted: location='Wadi Bridge 132+750, EB, Pier P3', activity='pile cap concreting'   expected: BEW/ST/WB4/1470
+    band: HIGH (fuzzy) - Clear match. Suggested to the planner for approval.
+    1. BEW/ST/WB4/1470     91.6  Concreting for Pile Cap / Pier Foundation @ Structural Works › Wadi Bridges › Wadi Bridge @ Sta. 132+750 › EB Structure › Pier P 03   (name 92.7, location 90.4)
+    2. BEW/ST/WB4/1210     84.9  Concreting for Pile Cap / Pier Foundation @ Structural Works › Wadi Bridges › Wadi Bridge @ Sta. 132+750 › EB Structure › Pier P 01   (name 92.7, location 75.4)
+    3. BEW/ST/WB4/1230     84.9  Concreting for Pile Cap / Pier Foundation @ Structural Works › Wadi Bridges › Wadi Bridge @ Sta. 132+750 › EB Structure › Pier P 05   (name 92.7, location 75.4)
+
+[PASS] case 10 (Expressway Project): "Overpass 14 piling 30 percent"
+    extracted: location='Overpass 14', activity='piling'   expected: BEW/ST/PL/2120
+    band: HIGH (fuzzy) - Clear match. Suggested to the planner for approval.
+    1. BEW/ST/PL/2120     100.0  Piling at Overpass  14 @ Structural Works › Piling › Working Piles   (name 100.0, location 100.0)
+    2. BEW/ST/PL/2200      91.8  Pile testing at Overpass 14 @ Structural Works › Piling › Pile Testing (Load Test and Integrity)   (name 85.0, location 100.0)
+    3. BEW/ST/OP14/4010    88.8  PCC & Pile Head Breaking @ Structural Works › Overpasses › Overpass 14 @  Sta. 129+593 › Structure › Abutment Walls A1   (name 79.6, location 100.0)
+
+[PASS] case 11 (Expressway Project): "Chainage 91+200 pe clearing and grubbing complete"
+    extracted: location='Chainage 91+200', activity='clearing and grubbing'   expected: BEW/RD1/EW/1040
+    band: HIGH (fuzzy) - Clear match. Suggested to the planner for approval.
+    1. BEW/RD1/EW/1040     87.8  Clearing & Grubbing @ Road Works › Earthwork › Location 1 › Ch 90 +300 to 92+000   (name 100.0, location 72.8)
+    2. BEW/RD1/EW/1730     73.6  Clearing & Grubbing @ Road Works › Earthwork › Location 1 › Road work at Overpass 10   (name 100.0, location 41.4)
+    3. BEW/RD1/EW/2060     72.9  Clearing & Grubbing @ Road Works › Earthwork › Location 1 › Road work at Interchange 08   (name 100.0, location 39.9)
+
+[PASS] case 12 (TERMINAL BUILDING-AIRPORT): "columns ka kaam 50 percent"
+    extracted: location=None, activity='columns'   expected: band low
+    band: LOW (fuzzy) - Not sure. Ask the supervisor to clarify, or the planner picks by hand. Why: no location was given; three or more activities fit equally well.
+    1. BA-P1-110           68.5  Columns @ Building A › Part 1 › First Basement Floor   (name 100.0, location None)
+    2. BA-P2-140           68.5  Columns @ Building A › Part 2 › Ground Floor   (name 100.0, location None)
+    3. BA-P3-130           68.5  Columns @ Building A › Part 3 › First Floor   (name 100.0, location None)
+
+[PASS] case 13 (TERMINAL BUILDING-AIRPORT): "Part 3 mein kaam chal raha hai"
+    extracted: location='Part 3', activity=None   expected: band low
+    band: LOW (fuzzy) - No activity was named. Ask the supervisor what work this was.
+    1. BA-P3-10            45.0  Excavation  till Level  (+3) @ Building A › Part 3 › Foundations & SOG Works   (name None, location 100.0)
+    2. BA-P3-100           45.0  P.C SOG @ Building A › Part 3 › First Basement Floor   (name None, location 100.0)
+    3. BA-P3-110           45.0  R.C SOG @ Building A › Part 3 › First Basement Floor   (name None, location 100.0)
+
+[PASS] case 14 (TERMINAL BUILDING-AIRPORT): "Building A slab works 40 percent"
+    extracted: location='Building A', activity='slab works'   expected: band low
+    band: LOW (fuzzy) - Not sure. Ask the supervisor to clarify, or the planner picks by hand. Why: three or more activities fit equally well.
+    1. BA-P3-120          100.0  Slab Works @ Building A › Part 3 › Ground Floor   (name 100.0, location 100.0)
+    2. BA-P3-140          100.0  Slab Works @ Building A › Part 3 › First Floor   (name 100.0, location 100.0)
+    3. BA-P3-70           100.0  Slab Works @ Building A › Part 3 › First Basement Floor   (name 100.0, location 100.0)
+
+[PASS] case 15 (TERMINAL BUILDING-AIRPORT): "Part 9 painting 20 percent"
+    extracted: location='Part 9', activity='painting'   expected: band low
+    band: LOW (fuzzy) - Not sure. Ask the supervisor to clarify, or the planner picks by hand. Why: three or more activities fit equally well.
+    1. A1010               39.4  Project Start @ Project Start   (name 33.3, location 46.8)
+    2. BA-P1-30            38.8  Piles Work @ Building A › Part 1 › Foundations (-1.4)   (name 44.4, location 32.0)
+    3. BA-P2-20            38.8  Piles Work @ Building A › Part 2 › Foundations   (name 44.4, location 32.0)
+
+[PASS] case 16 (TERMINAL BUILDING-AIRPORT): "Building A first floor slab 50 percent"
+    extracted: location='Building A, First Floor', activity='slab'   expected: band medium
+    band: MEDIUM (fuzzy) - Likely, but the planner should pick from the candidates. Why: two activities fit about equally well.
+    1. BA-P3-140          100.0  Slab Works @ Building A › Part 3 › First Floor   (name 100.0, location 100.0)
+    2. BA-P4-170          100.0  Slab Works @ Building A › Part 4 › First Floor   (name 100.0, location 100.0)
+    3. BA-P3-70            86.5  Slab Works @ Building A › Part 3 › First Basement Floor   (name 100.0, location 70.0)
+
+[PASS] case 17 (TERMINAL BUILDING-AIRPORT): "Part 2 mein RC footings complete"
+    extracted: location='Part 2', activity='RC footings'   expected: BA-P2-40
+    band: HIGH (fuzzy) - Clear match. Suggested to the planner for approval.
+    1. BA-P2-40           100.0  R.C For Footings @ Building A › Part 2 › Foundations   (name 100.0, location 100.0)
+    2. BA-P2-30            94.5  P.C For Footings @ Building A › Part 2 › Foundations   (name 90.0, location 100.0)
+    3. BA-P2-80            73.7  RC Deck Floor @ Building A › Part 2 › Second Basement Floor   (name 52.2, location 100.0)
+
+[PASS] case 18 (TERMINAL BUILDING-AIRPORT): "Part 3 insulation 80 percent"
+    extracted: location='Part 3', activity='insulation'   expected: BA-P3-50
+    band: HIGH (fuzzy) - Clear match. Suggested to the planner for approval.
+    1. BA-P3-50           100.0  Insulation Works @ Building A › Part 3 › Foundations & SOG Works   (name 100.0, location 100.0)
+    2. BA-P2-60            69.4  Insulation Works @ Building A › Part 2 › Foundations   (name 100.0, location 32.0)
+    3. BA-P4-50            69.4  Insulation Works @ Building A › Part 4 › Foundations   (name 100.0, location 32.0)
+
+[PASS] case 19 (TERMINAL BUILDING-AIRPORT): "LB beams Part 2 basement 1 started, 10 percent"
+    extracted: location='Part 2, Basement 1', activity='LB beams'   expected: BA-P2-130
+    band: HIGH (fuzzy) - Clear match. Suggested to the planner for approval.
+    1. BA-P2-130           98.9  LB Beams Works @ Building A › Part 2 › First Basement Floor   (name 100.0, location 97.5)
+    2. BA-P1-150           85.4  LB Beams Works @ Building A › Part 1 › First Basement Floor   (name 100.0, location 67.5)
+    3. BA-P2-120           63.9  Hollow Core Slab @ Building A › Part 2 › First Basement Floor   (name 36.4, location 97.5)
+
+[PASS] case 20 (Expressway Project): "Interchange 8 pe piling 45 percent"
+    extracted: location='Interchange 8', activity='piling'   expected: BEW/ST/PL/2150
+    band: HIGH (fuzzy) - Clear match. Suggested to the planner for approval.
+    1. BEW/ST/PL/2150      94.0  Piling at Interchange 08 @ Structural Works › Piling › Working Piles   (name 91.8, location 96.7)
+    2. BEW/ST/PL/2220      88.9  Pile testing at Interchange 08 @ Structural Works › Piling › Pile Testing (Load Test and Integrity)   (name 82.6, location 96.7)
+    3. BEW/ST/IC10/1010    73.8  PCC & Pile Head Breaking @ Structural Works › Interchanges › Interchange IC › NB Structure › Abutment Walls A1   (name 79.6, location 66.7)
+
+[PASS] case 21 (Expressway Project): "Westbound pier 5 shuttering aur concreting 70 percent"
+    extracted: location='Wadi Bridge, westbound, Pier 5', activity='pier formwork and concreting'   expected: BEW/ST/WB4/1830
+    band: HIGH (fuzzy) - Clear match. Suggested to the planner for approval.
+    1. BEW/ST/WB4/1830     84.7  Conceting including Formwork & Reinforcement fixing for Pier @ Structural Works › Wadi Bridges › Wadi Bridge @ Sta. 132+750 › WB Structure › Pier P 05   (name 81.0, location 89.1)
+    2. BEW/ST/WB4/1700     75.3  Concreting for Pile Cap / Pier Foundation @ Structural Works › Wadi Bridges › Wadi Bridge @ Sta. 132+750 › WB Structure › Pier P 05   (name 64.0, location 89.1)
+    3. BEW/ST/WB4/1750     73.5  Conceting including Formwork & Reinforcement fixing for Abutment @ Structural Works › Wadi Bridges › Wadi Bridge @ Sta. 132+750 › WB Structure › Abutment Walls A1   (name 78.4, location 67.6)
+
+[PASS] case 22 (Expressway Project): "Wadi bridge pier 5 pile head breaking done"
+    extracted: location='Wadi Bridge, Pier 5', activity='pile head breaking'   expected: band medium
+    band: MEDIUM (fuzzy) - Likely, but the planner should pick from the candidates. Why: two activities fit about equally well.
+    1. BEW/ST/WB4/1080     97.7  PCC & Pile Head Breaking @ Structural Works › Wadi Bridges › Wadi Bridge @ Sta. 132+750 › EB Structure › Pier P 05   (name 97.7, location 97.6)
+    2. BEW/ST/WB4/1570     97.7  PCC & Pile Head Breaking @ Structural Works › Wadi Bridges › Wadi Bridge @ Sta. 132+750 › WB Structure › Pier P 05   (name 97.7, location 97.6)
+    3. BEW/ST/WB4/1070     80.9  PCC & Pile Head Breaking @ Structural Works › Wadi Bridges › Wadi Bridge @ Sta. 132+750 › EB Structure › Abutment Walls A1   (name 97.7, location 60.3)
+
+Correct activity ranked first: 16/16. Vague reports in the low band: 4/4. Cases passed: 22/22.

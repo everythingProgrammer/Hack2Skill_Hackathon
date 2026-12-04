@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { getJson, postJson } from '../api'
-import type { ActivityRow, DecisionRecord, QueueEntry } from '../api'
+import type { ActivityRow, DecisionRecord, QueueEntry, ScheduleValues, UpdatesSummary } from '../api'
 
 const BAND_TEXT = { high: 'High: suggested', medium: 'Medium: pick one', low: 'Low: unclear' }
 
@@ -159,6 +159,104 @@ function QueueCard({ entry, projectId, onDone }: { entry: QueueEntry; projectId:
 
 const DECISION_TEXT = { approve: 'Approved', reject: 'Rejected', clarify: 'Sent back' }
 
+function status(s: string): string {
+  return s.toLowerCase().replace('_', ' ')
+}
+
+function Values({ v }: { v: ScheduleValues }) {
+  return (
+    <>
+      {Math.round(v.percent_complete)}%, {status(v.status)}
+      <div className="note">
+        actual start {fmt(v.actual_start)}
+        {v.actual_finish ? ` · actual finish ${fmt(v.actual_finish)}` : ` · finish ${fmt(v.finish)}`}
+      </div>
+    </>
+  )
+}
+
+function ScheduleUpdates({ projectId, summary, onApplied }: { projectId: number; summary: UpdatesSummary; onApplied: () => void }) {
+  const [busy, setBusy] = useState(false)
+  const [error, setError] = useState<string | null>(null)
+
+  async function apply() {
+    setBusy(true)
+    setError(null)
+    try {
+      await postJson(`/api/review/apply?project_id=${projectId}`, {})
+      onApplied()
+    } catch (err) {
+      setError(err instanceof Error ? err.message : String(err))
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  return (
+    <div data-testid="schedule-updates">
+      <div className="decide-row">
+        <span>
+          <b>{summary.pending}</b> approved update{summary.pending === 1 ? '' : 's'} waiting to be applied
+        </span>
+        <button type="button" className="approve" disabled={busy || summary.pending === 0} onClick={apply}>
+          Apply to schedule
+        </button>
+        {error && <span className="bad">{error}</span>}
+      </div>
+      {summary.applied.length > 0 && (
+        <div className="scroll">
+          <table data-testid="applied">
+            <thead>
+              <tr>
+                <th>Applied</th>
+                <th>Activity</th>
+                <th>Before</th>
+                <th>After</th>
+                <th>From report</th>
+              </tr>
+            </thead>
+            <tbody>
+              {summary.applied.map((u) => (
+                <tr key={u.id}>
+                  <td className="nowrap">
+                    {fmtTime(u.applied_at)}
+                    <div className="note">by {u.applied_by}</div>
+                  </td>
+                  <td>
+                    <span className="mono">{u.activity.activity_id}</span> {u.activity.name}
+                  </td>
+                  <td className="muted">
+                    <Values v={u.before} />
+                  </td>
+                  <td>
+                    <Values v={u.after} />
+                  </td>
+                  <td dir="auto" className="muted">
+                    #{u.report.id} {u.report.reporter_name}: “{u.report.text}”
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+      <p className="decide-row">
+        <span>Download the updated schedule:</span>
+        <a className="button" href={`/api/projects/${projectId}/export.xml`} download>
+          MSPDI (.xml) for MS Project or P6
+        </a>
+        <a className="button" href={`/api/projects/${projectId}/export.xer`} download>
+          Primavera XER (.xer)
+        </a>
+      </p>
+      <p className="note">
+        Exports start from the original XER file and change only the activities applied above. This is a file-based
+        exchange: import the file into P6 or Microsoft Project. There is no live P6 connection yet.
+      </p>
+    </div>
+  )
+}
+
 function AuditTrail({ rows }: { rows: DecisionRecord[] }) {
   if (rows.length === 0) return <p className="note">No decisions yet.</p>
   return (
@@ -172,6 +270,7 @@ function AuditTrail({ rows }: { rows: DecisionRecord[] }) {
             <th>Proposed</th>
             <th>Approved</th>
             <th>Before</th>
+            <th>Schedule</th>
             <th>Planner, note</th>
           </tr>
         </thead>
@@ -202,7 +301,21 @@ function AuditTrail({ rows }: { rows: DecisionRecord[] }) {
                   '–'
                 )}
               </td>
-              <td>{d.original ? `${d.original.percent_complete}%, ${d.original.status.toLowerCase().replace('_', ' ')}` : '–'}</td>
+              <td>{d.original ? `${d.original.percent_complete}%, ${status(d.original.status)}` : '–'}</td>
+              <td>
+                {d.applied ? (
+                  <>
+                    <span className="decision approve">Applied</span>
+                    <div className="note">
+                      now {Math.round(d.applied.after.percent_complete)}%, {fmtTime(d.applied.applied_at)}
+                    </div>
+                  </>
+                ) : d.decision === 'approve' ? (
+                  <span className="note">waiting to apply</span>
+                ) : (
+                  <span className="note">no change</span>
+                )}
+              </td>
               <td>
                 {d.planner_name}
                 {d.note && <div className="note">{d.note}</div>}
@@ -218,11 +331,15 @@ function AuditTrail({ rows }: { rows: DecisionRecord[] }) {
 export default function ReviewQueue({ projectId }: { projectId: number | null }) {
   const [queue, setQueue] = useState<QueueEntry[]>([])
   const [trail, setTrail] = useState<DecisionRecord[]>([])
+  const [updates, setUpdates] = useState<UpdatesSummary>({ pending: 0, applied: [] })
 
   function load() {
     if (!projectId) return
     getJson<QueueEntry[]>(`/api/review/queue?project_id=${projectId}`).then(setQueue).catch(() => setQueue([]))
     getJson<DecisionRecord[]>(`/api/review/decisions?project_id=${projectId}`).then(setTrail).catch(() => setTrail([]))
+    getJson<UpdatesSummary>(`/api/review/updates?project_id=${projectId}`)
+      .then(setUpdates)
+      .catch(() => setUpdates({ pending: 0, applied: [] }))
   }
   useEffect(load, [projectId])
 
@@ -231,9 +348,9 @@ export default function ReviewQueue({ projectId }: { projectId: number | null })
     <section className="panel">
       <h2>Planner review</h2>
       <p className="note">
-        Every proposed update waits here, whatever its band. Approving records the decision; the schedule itself is
-        updated in the next step. Rejecting leaves the schedule as it was. Unclear ones can go back to the supervisor
-        with a question.
+        Every proposed update waits here, whatever its band. Approving records the decision; nothing in the schedule
+        changes until you press <b>Apply to schedule</b>. Rejecting leaves the schedule as it was. Unclear ones can go
+        back to the supervisor with a question.
       </p>
       <h3>
         Waiting for you ({queue.length}){' '}
@@ -245,6 +362,8 @@ export default function ReviewQueue({ projectId }: { projectId: number | null })
       {queue.map((e) => (
         <QueueCard key={e.item_id} entry={e} projectId={projectId} onDone={load} />
       ))}
+      <h3>Schedule updates</h3>
+      <ScheduleUpdates projectId={projectId} summary={updates} onApplied={load} />
       <h3>Decisions (audit trail)</h3>
       <AuditTrail rows={trail} />
     </section>

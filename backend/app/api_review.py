@@ -1,7 +1,8 @@
-"""Planner review (Phase 5): every proposed update waits here for the planner.
+"""Planner review: every proposed update waits here for the planner.
 
-Nothing in the schedule changes in this phase. Approving records what should
-change (Phase 6 applies it); rejecting records that nothing will.
+Phase 5: approving records what should change; rejecting records that nothing will.
+Phase 6: the planner applies approved decisions to the schedule (POST /apply);
+each change is kept with the activity's values before and after.
 """
 
 from datetime import date
@@ -15,8 +16,9 @@ from sqlalchemy.orm import Session
 from .api_reports import _match_out
 from .api_schedule import WbsTree
 from .db import get_db
-from .models import Activity, ExtractedItem, PlannerDecision, Report, WbsNode
+from .models import Activity, ExtractedItem, PlannerDecision, Report, ScheduleUpdate, WbsNode
 from .roles import require_planner
+from .schedule.apply import apply_approved, pending_approvals
 
 router = APIRouter(prefix="/api/review", tags=["review"])
 
@@ -191,7 +193,41 @@ def _decision_out(d: PlannerDecision, db: Session, tree: Optional[WbsTree] = Non
             "start": d.original_start.isoformat() if d.original_start else None,
             "finish": d.original_finish.isoformat() if d.original_finish else None,
         },
+        "applied": _applied_brief(db.scalar(select(ScheduleUpdate).where(ScheduleUpdate.decision_id == d.id))),
     }
+
+
+def _applied_brief(u: Optional[ScheduleUpdate]) -> Optional[dict]:
+    if u is None:
+        return None
+    return {"id": u.id, "applied_by": u.applied_by, "applied_at": u.applied_at.isoformat(), "before": u.before, "after": u.after}
+
+
+def _update_out(u: ScheduleUpdate) -> dict:
+    a = u.activity
+    return {
+        **_applied_brief(u),
+        "decision_id": u.decision_id,
+        "activity": {"id": a.id, "activity_id": a.activity_id, "name": a.name},
+        "approved_by": u.decision.planner_name,
+        "report": _report_out(u.decision.report),
+    }
+
+
+@router.get("/updates")
+def updates(project_id: int, db: Session = Depends(get_db)) -> dict:
+    """What has been applied to the schedule (newest first), and how many approvals are waiting."""
+    rows = db.scalars(
+        select(ScheduleUpdate).where(ScheduleUpdate.project_id == project_id).order_by(ScheduleUpdate.id.desc())
+    )
+    return {"pending": len(pending_approvals(db, project_id)), "applied": [_update_out(u) for u in rows]}
+
+
+@router.post("/apply")
+def apply(project_id: int, planner: str = Depends(require_planner), db: Session = Depends(get_db)) -> dict:
+    """Apply every approved, not yet applied decision to the schedule. Planner only."""
+    done = apply_approved(db, project_id, planner)
+    return {"applied": [_update_out(u) for u in done], "pending": len(pending_approvals(db, project_id))}
 
 
 @router.get("/decisions")
